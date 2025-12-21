@@ -20,7 +20,7 @@ I build analytics and data systems that help teams understand performance, contr
 **Action:** Designed a BI dashboard to track usage trends, cost attribution, and FinOps KPIs.  
 **Impact:** Enabled clearer cost transparency and data-driven optimization decisions.  
 **Tools:** AWS, Power BI, SQL, FinOps KPIs  
-🔗 [View Project](#)
+🔗 🔗 [View Project](https://github.com/tine-mukodza/aws-cloud-cost-optimization-finops-dashboard)
 
 ---
 
@@ -29,7 +29,7 @@ I build analytics and data systems that help teams understand performance, contr
 **Action:** Built a relational database and analytics queries to analyze revenue, margins, and customer behavior.  
 **Impact:** Improved visibility into revenue drivers and performance trends.  
 **Tools:** SQL, MySQL, ERD Design  
-🔗 [View Project](#)
+🔗 [View Project](https://github.com/tine-mukodza/ecommerce-revenue-kpi-analytics-sql)
 
 ---
 
@@ -38,7 +38,7 @@ I build analytics and data systems that help teams understand performance, contr
 **Action:** Developed a prototype aligning interview questions with candidate values and comfort levels.  
 **Impact:** Increased perceived fairness, trust, and user comfort in AI-assisted interviews.  
 **Tools:** Python, Streamlit, HCI Research Methods  
-🔗 [View Project](#)
+🔗 [View Project](https://github.com/tine-mukodza/ai-interview-transparency-hci)
 
 ---
 
