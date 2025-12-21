@@ -20,7 +20,7 @@ I build analytics and data systems that help teams understand performance, contr
 **Action:** Designed a BI dashboard to track usage trends, cost attribution, and FinOps KPIs.  
 **Impact:** Enabled clearer cost transparency and data-driven optimization decisions.  
 **Tools:** AWS, Power BI, SQL, FinOps KPIs  
-🔗 🔗 [View Project](https://github.com/tine-mukodza/aws-cloud-cost-optimization-finops-dashboard)
+🔗 [View Project](https://github.com/tine-mukodza/aws-cloud-cost-optimization-finops-dashboard)
 
 ---
 
