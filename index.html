@@ -18,6 +18,10 @@
       --muted2: rgba(234,240,255,.55);
       --shadow: 0 16px 50px rgba(0,0,0,.40);
       --radius: 18px;
+      --radius2: 16px;
+
+      --gradA: linear-gradient(135deg, rgba(120,80,255,.55), rgba(0,210,255,.30));
+      --gradB: linear-gradient(135deg, rgba(35, 255, 160, .22), rgba(0,210,255,.16));
     }
 
     *{ box-sizing:border-box; }
@@ -35,7 +39,7 @@
     }
 
     a{ color:inherit; text-decoration:none; }
-    a:hover{ opacity:.95; }
+    a:hover{ opacity:.97; }
 
     .wrap{
       max-width: 1080px;
@@ -64,22 +68,32 @@
       display:flex;
       align-items:center;
       gap:10px;
-      min-width: 240px;
+      min-width: 260px;
     }
+
     .avatar{
       width:34px;height:34px;border-radius: 10px;
       display:grid;place-items:center;
-      background: linear-gradient(135deg, rgba(120,80,255,.35), rgba(0,210,255,.22));
+      background: var(--gradA);
       border:1px solid rgba(255,255,255,.10);
-      font-weight:700;
+      font-weight:800;
       letter-spacing:.5px;
       user-select:none;
+      overflow:hidden;
+      flex: 0 0 auto;
+    }
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:none;
     }
     .brand h1{
       margin:0;
       font-size: 14px;
       line-height: 1.05;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: .01em;
     }
     .brand p{
       margin:0;
@@ -90,7 +104,7 @@
     .navlinks{
       display:flex;
       align-items:center;
-      gap: 14px;
+      gap: 10px;
       font-size: 13px;
       color: var(--muted);
       flex-wrap: wrap;
@@ -122,15 +136,16 @@
       position:absolute; inset:-2px;
       background:
         radial-gradient(700px 240px at 20% 10%, rgba(120,80,255,.20), transparent 60%),
-        radial-gradient(700px 240px at 85% 25%, rgba(0,210,255,.14), transparent 60%);
+        radial-gradient(700px 240px at 85% 25%, rgba(0,210,255,.14), transparent 60%),
+        radial-gradient(700px 260px at 60% 115%, rgba(35,255,160,.08), transparent 55%);
       pointer-events:none;
     }
 
     .hero-inner{
       position:relative;
       display:grid;
-      grid-template-columns: 1.35fr .9fr;
-      gap: 18px;
+      grid-template-columns: 1.35fr .95fr;
+      gap: 16px;
       align-items: start;
     }
 
@@ -141,17 +156,17 @@
     }
     .headline{
       margin:0 0 10px;
-      font-size: clamp(24px, 4.2vw, 40px);
+      font-size: clamp(26px, 4.2vw, 42px);
       line-height: 1.08;
       letter-spacing: -0.02em;
-      font-weight: 800;
+      font-weight: 900;
     }
     .subline{
       margin: 0 0 16px;
       color: var(--muted);
       font-size: 14px;
       line-height: 1.55;
-      max-width: 62ch;
+      max-width: 64ch;
     }
 
     .btnrow{
@@ -170,7 +185,7 @@
       border: 1px solid rgba(255,255,255,.10);
       background: rgba(255,255,255,.06);
       color: var(--text);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 13px;
       box-shadow: 0 8px 22px rgba(0,0,0,.20);
       transition: transform .12s ease, background .12s ease;
@@ -178,7 +193,7 @@
     }
     .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.08); }
     .btn.primary{
-      background: linear-gradient(135deg, rgba(120,80,255,.55), rgba(0,210,255,.30));
+      background: var(--gradA);
       border-color: rgba(255,255,255,.16);
     }
 
@@ -198,10 +213,82 @@
       white-space: nowrap;
     }
 
-    .hero-cards{
+    /* Right column: profile card + minis */
+    .rightcol{
       display:grid;
       gap: 10px;
     }
+
+    .profile{
+      padding: 14px;
+      border-radius: var(--radius2);
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 12px 30px rgba(0,0,0,.18);
+    }
+
+    .profileTop{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .headshot{
+      width: 74px;
+      height: 74px;
+      border-radius: 18px;
+      background: var(--gradB);
+      border: 1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+      flex: 0 0 auto;
+      box-shadow: 0 12px 26px rgba(0,0,0,.28);
+    }
+    .headshot img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .pname{
+      margin:0;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: .01em;
+    }
+    .ptitle{
+      margin:2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .facts{
+      display:grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .fact{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .fact b{
+      color: rgba(234,240,255,.88);
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+
     .mini{
       padding: 14px;
       border-radius: 14px;
@@ -211,7 +298,7 @@
     .mini h3{
       margin: 0 0 6px;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 900;
     }
     .mini p{
       margin:0;
@@ -239,8 +326,8 @@
     .section h2{
       margin:0;
       font-size: 14px;
-      font-weight: 900;
-      letter-spacing: .02em;
+      font-weight: 950;
+      letter-spacing: .08em;
       text-transform: uppercase;
       color: rgba(234,240,255,.92);
     }
@@ -266,13 +353,25 @@
       box-shadow: 0 12px 30px rgba(0,0,0,.22);
       display:flex;
       flex-direction: column;
-      min-height: 210px;
+      min-height: 220px;
+      position:relative;
+      overflow:hidden;
     }
-    .card.big{ grid-column: span 12; }
+    .card:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(240px 120px at 18% 0%, rgba(120,80,255,.14), transparent 70%),
+        radial-gradient(240px 120px at 90% 10%, rgba(0,210,255,.10), transparent 70%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .card > *{ position:relative; }
+
     .card h3{
       margin:0 0 6px;
       font-size: 15px;
-      font-weight: 900;
+      font-weight: 950;
       letter-spacing:-0.01em;
     }
     .meta{
@@ -301,13 +400,11 @@
       background: rgba(255,255,255,.05);
       border: 1px solid rgba(255,255,255,.10);
     }
-    .card .actions{
+    .actions{
       display:flex;
       gap:10px;
       flex-wrap: wrap;
-    }
-    .card .actions a{
-      flex: 0 0 auto;
+      align-items:center;
     }
 
     /* Skills */
@@ -326,9 +423,10 @@
     }
     .skillrow b{
       font-size: 12px;
-      letter-spacing: .02em;
+      letter-spacing: .08em;
       text-transform: uppercase;
       color: rgba(234,240,255,.88);
+      font-weight: 950;
     }
     .skillrow span{
       font-size: 13px;
@@ -355,11 +453,30 @@
     }
 
     /* Responsive */
-    @media (max-width: 860px){
+    @media (max-width: 900px){
       .hero-inner{ grid-template-columns: 1fr; }
       .brand{ min-width: auto; }
       .card{ grid-column: span 12; }
       .skillrow{ grid-template-columns: 1fr; }
+    }
+
+    /* Small motion polish */
+    @media (prefers-reduced-motion: no-preference){
+      .hero, .card, .profile, .mini, .skillrow{
+        animation: fadeUp .38s ease both;
+      }
+      .hero{ animation-delay: .03s; }
+      .profile{ animation-delay: .06s; }
+      .mini:nth-child(2){ animation-delay: .08s; }
+      .mini:nth-child(3){ animation-delay: .10s; }
+      .card:nth-child(1){ animation-delay: .08s; }
+      .card:nth-child(2){ animation-delay: .10s; }
+      .card:nth-child(3){ animation-delay: .12s; }
+      .card:nth-child(4){ animation-delay: .14s; }
+      @keyframes fadeUp{
+        from{ opacity:0; transform: translateY(8px); }
+        to{ opacity:1; transform: translateY(0); }
+      }
     }
   </style>
 </head>
@@ -369,7 +486,10 @@
 
     <div class="topbar">
       <div class="brand">
-        <div class="avatar" title="TM">TM</div>
+        <div class="avatar" title="TM">
+          <span id="avatarInitials">TM</span>
+          <img id="avatarImg" src="assets/headshot.jpg" alt="Tinevimbo Mukodza headshot" />
+        </div>
         <div>
           <h1>Tinevimbo Mukodza</h1>
           <p>Business & Data Systems Analyst • Finance × Technology × Analytics</p>
@@ -408,14 +528,33 @@
           </div>
         </div>
 
-        <div class="hero-cards">
+        <div class="rightcol">
+          <aside class="profile" aria-label="Profile">
+            <div class="profileTop">
+              <div class="headshot">
+                <img src="assets/headshot.jpg" alt="Headshot of Tinevimbo Mukodza" />
+              </div>
+              <div>
+                <p class="pname">Tinevimbo Mukodza</p>
+                <p class="ptitle">BI / Data Analytics / Systems • Finance × Tech</p>
+              </div>
+            </div>
+
+            <div class="facts">
+              <div class="fact"><b>Focus</b><span>KPI design • dashboards • analytics</span></div>
+              <div class="fact"><b>Tooling</b><span>Power BI • SQL • Python</span></div>
+              <div class="fact"><b>Open to</b><span>Internships & entry-level roles</span></div>
+            </div>
+          </aside>
+
           <div class="mini">
             <h3>What I’m looking for</h3>
             <p>Internships / entry-level roles in BI, Data Analytics, Systems Analysis, FinOps Analytics — where I can ship reporting, dashboards, and decision tools.</p>
           </div>
+
           <div class="mini">
             <h3>Quick note</h3>
-            <p>This site is powered by GitHub Pages. Each project links to a repo with docs, screenshots, and code.</p>
+            <p>This site is hosted on GitHub Pages. Each project links to a repo with docs, screenshots, and code.</p>
           </div>
         </div>
       </div>
@@ -476,7 +615,7 @@
             <a class="btn" href="https://github.com/tine-mukodza/ai-interview-transparency-hci" target="_blank" rel="noopener">View Repo →</a>
             <a class="btn primary" href="https://ai-interview-fairness.streamlit.app/" target="_blank" rel="noopener">Live Demo →</a>
           </div>
-          <p class="meta" style="margin-top:10px;">Note: Demo may sleep sometimes due to Streamlit free hosting.</p>
+          <p class="meta" style="margin-top:10px;">Note: Demo may sleep sometimes on Streamlit free hosting.</p>
         </article>
 
         <!-- More -->
@@ -551,6 +690,18 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // If headshot exists, show it in the tiny top-left avatar too.
+    const avatarImg = document.getElementById("avatarImg");
+    const initials = document.getElementById("avatarInitials");
+    avatarImg.addEventListener("load", () => {
+      avatarImg.style.display = "block";
+      initials.style.display = "none";
+    });
+    avatarImg.addEventListener("error", () => {
+      avatarImg.style.display = "none";
+      initials.style.display = "block";
+    });
   </script>
 </body>
 </html>
