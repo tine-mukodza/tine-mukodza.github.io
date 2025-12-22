@@ -3,329 +3,490 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Tinevimbo Mukodza — Business & Data Systems Analyst. BI, SQL, Power BI, Python, FinOps analytics." />
-  <title>Tinevimbo Mukodza | Portfolio</title>
+  <title>Tinevimbo Mukodza — Portfolio</title>
+  <meta name="description" content="Business & Data Systems Analyst (Finance × Technology × Analytics). BI, SQL analytics, FinOps, and human-centered AI projects." />
 
   <style>
     :root{
       --bg0:#070A12;
       --bg1:#0B1020;
+
       --card: rgba(255,255,255,.06);
       --card2: rgba(255,255,255,.08);
-      --stroke: rgba(255,255,255,.10);
+      --stroke: rgba(255,255,255,.11);
+
       --text:#EAF0FF;
-      --muted: rgba(234,240,255,.70);
-      --muted2: rgba(234,240,255,.55);
-      --shadow: 0 18px 60px rgba(0,0,0,.55);
-      --radius: 22px;
+      --muted: rgba(234,240,255,.72);
+      --muted2: rgba(234,240,255,.56);
 
-      --accent:#7C5CFF;
-      --accent2:#38BDF8;
-      --good:#34D399;
+      --shadow: 0 18px 55px rgba(0,0,0,.42);
+      --radius: 18px;
 
-      --max: 1040px;
-      --pad: 22px;
+      --brand: #7C6CFF;
+      --brand2:#22D3EE;
     }
 
     *{ box-sizing:border-box; }
     html,body{ height:100%; }
     body{
       margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
       color:var(--text);
-      font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
       background:
-        radial-gradient(1000px 700px at 15% 20%, rgba(124,92,255,.20), transparent 55%),
-        radial-gradient(900px 650px at 78% 85%, rgba(56,189,248,.14), transparent 60%),
+        radial-gradient(1200px 700px at 18% 10%, rgba(124,108,255,.25), transparent 55%),
+        radial-gradient(900px 600px at 75% 12%, rgba(34,211,238,.14), transparent 55%),
+        radial-gradient(900px 650px at 60% 85%, rgba(124,108,255,.16), transparent 55%),
         linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
     }
 
     a{ color:inherit; text-decoration:none; }
-    .wrap{ max-width:var(--max); margin:0 auto; padding: 18px var(--pad) 60px; }
+    a:hover{ text-decoration:underline; text-underline-offset: 4px; }
+
+    .wrap{
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 20px 60px;
+    }
 
     /* Top nav */
+    .topbar{
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      margin-bottom: 18px;
+    }
     .nav{
-      position:sticky; top:10px; z-index:50;
-      backdrop-filter: blur(12px);
-      background: rgba(6,10,18,.55);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding: 14px 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
       border: 1px solid var(--stroke);
       border-radius: 999px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.35);
-      padding: 10px 14px;
-      display:flex; align-items:center; justify-content:space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
     }
-    .brand{ display:flex; align-items:center; gap:12px; min-width: 0; }
-    .avatar{
-      width:40px; height:40px; border-radius: 12px;
-      background: rgba(255,255,255,.08);
-      border:1px solid var(--stroke);
-      display:grid; place-items:center;
-      overflow:hidden;
-      flex: 0 0 auto;
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 260px;
     }
-    .avatar img{
-      width:100%; height:100%;
-      object-fit: cover;
-      display:block;
-    }
-    .brand h1{ font-size:14px; margin:0; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .brand p{ margin:2px 0 0; color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
-    .navlinks{ display:flex; align-items:center; gap: 14px; }
+    /* Small icon in header */
+    .avatar{
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 20%, rgba(124,108,255,.55), rgba(255,255,255,.08));
+      border: 1px solid var(--stroke);
+      display:grid;
+      place-items:center;
+      font-weight: 750;
+      font-size: 12px;
+      letter-spacing: .5px;
+      color: rgba(234,240,255,.92);
+    }
+
+    .brand h1{
+      margin:0;
+      font-size: 14px;
+      line-height: 1.1;
+      letter-spacing: .2px;
+    }
+    .brand p{
+      margin:2px 0 0;
+      font-size: 12px;
+      color: var(--muted2);
+      line-height: 1.25;
+    }
+
+    .navlinks{
+      display:flex;
+      gap: 14px;
+      align-items:center;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+    }
     .navlinks a{
-      color:var(--muted);
-      font-size:13px;
+      font-size: 13px;
+      color: var(--muted);
       padding: 8px 10px;
       border-radius: 999px;
+      border: 1px solid transparent;
     }
-    .navlinks a:hover{ background: rgba(255,255,255,.06); color:var(--text); }
+    .navlinks a:hover{
+      border-color: var(--stroke);
+      background: rgba(255,255,255,.04);
+      text-decoration:none;
+    }
 
     /* Hero */
-    .hero{
-      border:1px solid var(--stroke);
-      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
-      border-radius: var(--radius);
+    .heroShell{
+      border-radius: 26px;
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
       box-shadow: var(--shadow);
-      padding: 26px;
-      overflow:hidden;
-      position:relative;
-    }
-    .hero:before{
-      content:"";
-      position:absolute; inset:-2px;
-      background: radial-gradient(700px 280px at 35% 15%, rgba(124,92,255,.22), transparent 60%);
-      pointer-events:none;
+      backdrop-filter: blur(16px);
+      padding: 22px;
     }
 
-    .grid{
-      position:relative;
+    .heroGrid{
       display:grid;
       grid-template-columns: 1.3fr .9fr;
       gap: 18px;
       align-items: stretch;
     }
 
-    .kicker{ color:var(--muted2); font-size:13px; margin:0 0 10px; }
-    .title{
+    .kicker{
       margin:0 0 10px;
-      font-size: 44px;
-      line-height: 1.05;
-      letter-spacing:-.02em;
+      color: var(--muted2);
+      font-size: 13px;
+      letter-spacing: .2px;
     }
-    .subtitle{ margin:0 0 16px; color:var(--muted); max-width: 52ch; }
+    .headline{
+      margin:0;
+      font-size: clamp(34px, 4.2vw, 52px);
+      line-height: 1.02;
+      letter-spacing: -0.8px;
+      font-weight: 850;
+      text-wrap: balance;
+    }
+    .subline{
+      margin: 12px 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      max-width: 62ch;
+    }
 
-    .btnrow{ display:flex; flex-wrap:wrap; gap:10px; margin: 14px 0 10px; }
+    .btnrow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin: 12px 0 12px;
+    }
     .btn{
-      display:inline-flex; align-items:center; justify-content:center;
-      gap:8px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 8px;
       padding: 10px 12px;
       border-radius: 999px;
       border: 1px solid var(--stroke);
-      background: rgba(255,255,255,.05);
-      color: var(--text);
+      background: rgba(255,255,255,.04);
+      color: rgba(234,240,255,.92);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 650;
+      text-decoration:none;
       cursor:pointer;
-      transition: transform .12s ease, background .12s ease;
+      user-select:none;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
     }
-    .btn:hover{ background: rgba(255,255,255,.08); transform: translateY(-1px); }
+    .btn:hover{
+      text-decoration:none;
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.18);
+    }
     .btn.primary{
-      background: linear-gradient(90deg, rgba(124,92,255,.92), rgba(56,189,248,.70));
-      border-color: rgba(255,255,255,.16);
+      background: linear-gradient(135deg, rgba(124,108,255,.95), rgba(34,211,238,.55));
+      border-color: transparent;
+      color: #0b1020;
+      font-weight: 800;
     }
-    .btn.ghost{ background: rgba(255,255,255,.035); }
-    .btn.small{ padding: 9px 11px; font-size: 12.5px; }
 
-    .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top: 10px; }
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top: 10px;
+    }
     .chip{
-      color: var(--muted);
-      border:1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.04);
-      padding: 7px 10px;
-      border-radius: 999px;
       font-size: 12px;
-    }
-
-    /* Right card */
-    .side{
-      display:grid;
-      grid-template-rows: auto 1fr;
-      gap: 12px;
-    }
-    .profile{
-      border: 1px solid var(--stroke);
-      background: rgba(255,255,255,.06);
-      border-radius: 18px;
-      padding: 14px;
-      display:grid;
-      grid-template-columns: 64px 1fr;
-      gap: 12px;
-      align-items:center;
-    }
-    .profile .pic{
-      width:64px; height:64px;
-      border-radius: 18px;
-      overflow:hidden;
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.06);
-    }
-    .profile .pic img{
-      width:100%; height:100%;
-      object-fit: cover;
-      display:block;
-    }
-    .profile .name{ margin:0; font-weight: 800; letter-spacing:-.01em; }
-    .profile .role{ margin:2px 0 0; color:var(--muted); font-size: 12.5px; }
-
-    .facts{
-      display:grid;
-      gap: 10px;
-    }
-    .factbox{
-      border:1px solid rgba(255,255,255,.10);
+      color: rgba(234,240,255,.84);
+      padding: 8px 10px;
+      border-radius: 999px;
       background: rgba(255,255,255,.04);
-      border-radius: 16px;
-      padding: 12px 12px;
+      border: 1px solid var(--stroke);
+      white-space: nowrap;
     }
-    .factbox h3{ margin:0 0 6px; font-size: 12px; letter-spacing:.08em; text-transform: uppercase; color: rgba(234,240,255,.75); }
-    .factbox p{ margin:0; color: var(--muted); font-size: 13px; }
 
-    /* Sections */
-    .section{ margin-top: 22px; }
-    .section-head{
-      display:flex; align-items:baseline; justify-content:space-between; gap: 12px;
-      margin: 18px 2px 10px;
-    }
-    .section-head h2{ margin:0; font-size: 13px; letter-spacing:.12em; text-transform: uppercase; color: rgba(234,240,255,.78); }
-    .section-head p{ margin:0; color: var(--muted2); font-size: 12px; }
-
-    /* Project cards */
-    .cards{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .card{
-      border:1px solid var(--stroke);
-      background: rgba(255,255,255,.05);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+    /* Right column cards */
+    .rightStack{
       display:flex;
       flex-direction:column;
-      gap: 10px;
-      min-height: 210px;
+      gap: 12px;
     }
-    .card h3{ margin:0; font-size: 16px; letter-spacing:-.01em; }
-    .meta{ color: var(--muted2); font-size: 12.5px; }
-    .card p{ margin:0; color: var(--muted); }
-    .bullets{ margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
-    .bullets li{ margin: 4px 0; }
-    .tagrow{ display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; }
-    .tag{
-      font-size: 11.5px;
-      color: rgba(234,240,255,.70);
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.04);
-      padding: 6px 9px;
-      border-radius: 999px;
-    }
-    .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 6px; }
 
-    /* Full-width last card */
-    .card.wide{ grid-column: 1 / -1; min-height: unset; }
+    /* LinkedIn-style head bubble */
+    .profileBubble{
+      display:flex;
+      gap: 14px;
+      align-items:center;
+      padding: 16px;
+      border-radius: 22px;
+      background: radial-gradient(600px 220px at 30% 0%, rgba(124,108,255,.18), transparent 60%),
+                  linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      border: 1px solid var(--stroke);
+      box-shadow: 0 12px 35px rgba(0,0,0,.35);
+    }
+
+    /* Big avatar like LinkedIn */
+    .pfp{
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.18);
+      background:
+        radial-gradient(circle at 30% 20%, rgba(124,108,255,.55), rgba(255,255,255,.07));
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      flex: 0 0 auto;
+      box-shadow: 0 14px 28px rgba(0,0,0,.32);
+      position: relative;
+    }
+    .pfp img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+      transform: scale(1.02);
+    }
+    .pfp .fallback{
+      font-weight: 900;
+      letter-spacing: .6px;
+      font-size: 18px;
+      color: rgba(234,240,255,.92);
+    }
+
+    .profileMeta{
+      min-width: 0;
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+    }
+    .profileLine{
+      margin:0;
+      font-size: 13px;
+      color: rgba(234,240,255,.86);
+      line-height: 1.35;
+    }
+    .miniRow{
+      display:grid;
+      grid-template-columns: 98px 1fr;
+      gap: 10px;
+      align-items:center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .miniRow b{
+      font-size: 12px;
+      letter-spacing: .25px;
+      text-transform: uppercase;
+      color: rgba(234,240,255,.78);
+      white-space: nowrap;
+    }
+    .miniRow span{
+      font-size: 13px;
+      color: rgba(234,240,255,.88);
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mini{
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+    }
+    .mini h3{
+      margin:0 0 8px;
+      font-size: 13px;
+      letter-spacing: .2px;
+    }
+    .mini p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Sections */
+    .section{
+      margin-top: 18px;
+      padding: 14px 0 0;
+    }
+
+    .sectionHead{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 10px;
+      margin: 10px 4px 10px;
+    }
+    .sectionHead h2{
+      margin:0;
+      font-size: 13px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(234,240,255,.82);
+    }
+    .hint{
+      margin:0;
+      font-size: 12px;
+      color: var(--muted2);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .card{
+      grid-column: span 6;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 12px 35px rgba(0,0,0,.26);
+      position:relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute;
+      inset:-60px;
+      background:
+        radial-gradient(250px 180px at 18% 8%, rgba(124,108,255,.14), transparent 60%),
+        radial-gradient(280px 210px at 92% 8%, rgba(34,211,238,.10), transparent 60%);
+      pointer-events:none;
+    }
+    .card > *{ position:relative; }
+
+    .card h3{
+      margin:0 0 6px;
+      font-size: 15px;
+      letter-spacing: .1px;
+    }
+    .meta{
+      margin:0 0 10px;
+      color: var(--muted2);
+      font-size: 12px;
+    }
+    .desc{
+      margin:0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .tag{
+      font-size: 12px;
+      color: rgba(234,240,255,.82);
+      padding: 7px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-top: 4px;
+    }
+
+    .wide{ grid-column: span 12; }
 
     /* Skills */
-    .skillgrid{
-      border:1px solid var(--stroke);
-      background: rgba(255,255,255,.04);
+    .skillsBox{
+      grid-column: span 12;
+      padding: 16px;
       border-radius: 18px;
-      padding: 14px;
-      display:grid;
-      gap: 10px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
     }
-    .skillrow{
-      display:flex; align-items:flex-start; justify-content:space-between;
-      gap: 12px;
-      border: 1px solid rgba(255,255,255,.08);
-      background: rgba(255,255,255,.03);
-      padding: 12px;
-      border-radius: 14px;
+    .skillsRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+      margin-top: 10px;
     }
-    .skillrow b{ font-size: 12px; letter-spacing:.08em; text-transform: uppercase; color: rgba(234,240,255,.78); }
-    .skillrow span{ color: var(--muted); text-align:right; }
 
-    /* Contact */
-    .contact{
-      border:1px solid var(--stroke);
-      background: rgba(255,255,255,.04);
-      border-radius: 18px;
-      padding: 14px;
+    /* Footer */
+    footer{
+      margin-top: 18px;
+      padding: 18px 8px 0;
+      color: rgba(234,240,255,.50);
+      font-size: 12px;
       display:flex;
       justify-content:space-between;
       gap: 10px;
       flex-wrap:wrap;
     }
-    .contact .left{ color: var(--muted); }
-    .contact a{ text-decoration: underline; text-decoration-color: rgba(255,255,255,.25); }
-
-    footer{
-      margin-top: 18px;
-      color: rgba(234,240,255,.45);
-      font-size: 12px;
-      display:flex; justify-content:space-between; gap: 10px; flex-wrap:wrap;
-      padding: 0 4px;
-    }
 
     /* Responsive */
-    @media (max-width: 860px){
-      .grid{ grid-template-columns: 1fr; }
-      .title{ font-size: 36px; }
-      .cards{ grid-template-columns: 1fr; }
-      .navlinks{ display:none; } /* keep clean on small screens */
+    @media (max-width: 980px){
+      .heroGrid{ grid-template-columns: 1fr; }
+      .brand{ min-width: unset; }
+    }
+    @media (max-width: 820px){
+      .card{ grid-column: span 12; }
     }
   </style>
 </head>
 
 <body>
-  <div class="wrap">
-    <div class="nav">
-      <div class="brand">
-        <div class="avatar" title="Tinevimbo Mukodza">
-          <img src="assets/headshot.jpg" alt="Headshot of Tinevimbo Mukodza"
-               onerror="this.style.display='none'; this.parentElement.textContent='TM';" />
+  <div class="wrap" id="top">
+    <div class="topbar">
+      <div class="nav">
+        <div class="brand">
+          <div class="avatar" title="TM">TM</div>
+          <div>
+            <h1>Tinevimbo Mukodza</h1>
+            <p>Business & Data Systems Analyst • Finance × Technology × Analytics</p>
+          </div>
         </div>
-        <div style="min-width:0">
-          <h1>Tinevimbo Mukodza</h1>
-          <p>Business & Data Systems Analyst • Finance × Technology × Analytics</p>
-        </div>
-      </div>
 
-      <div class="navlinks" aria-label="Site navigation">
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <div class="navlinks">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
       </div>
     </div>
 
-    <section class="hero" aria-label="Intro">
-      <div class="grid">
+    <!-- HERO -->
+    <section class="heroShell" aria-label="Hero">
+      <div class="heroGrid">
         <div>
           <p class="kicker">MS Information Systems (BI/Analytics) • Pace University</p>
-          <h2 class="title">I build analytics, dashboards, and data systems that turn messy operations into clear decisions.</h2>
-          <p class="subtitle">
-            I focus on KPI design, SQL analytics, Power BI modeling, and human-centered AI — built for real stakeholders, not just demos.
+          <h2 class="headline">I build analytics, dashboards, and data systems that turn messy operations into clear decisions.</h2>
+          <p class="subline">
+            I focus on KPI design, SQL analytics, Power BI modeling, and human-centered AI —
+            built for real stakeholders, not just demos.
           </p>
 
-          <div class="btnrow" role="group" aria-label="Primary links">
-            <a class="btn primary" href="https://www.linkedin.com/in/tinevimbo/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a class="btn" href="https://github.com/tine-mukodza" target="_blank" rel="noreferrer">GitHub</a>
-            <a class="btn" id="resumeBtn" href="assets/resume.pdf" target="_blank" rel="noreferrer">Resume (PDF)</a>
-            <a class="btn ghost" href="#projects">View Projects ↓</a>
+          <div class="btnrow">
+            <a class="btn primary" href="https://www.linkedin.com/in/tinevimbo/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/tine-mukodza" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+            <a class="btn" href="#projects">View Projects ↓</a>
           </div>
 
-          <div class="chips" aria-label="Focus areas">
+          <div class="chips" aria-label="Focus chips">
             <span class="chip">Power BI • DAX • KPI Engineering</span>
             <span class="chip">SQL • Warehousing • Analytics</span>
             <span class="chip">Python • Automation • Data Apps</span>
@@ -333,222 +494,164 @@
           </div>
         </div>
 
-        <div class="side">
-          <div class="profile" aria-label="Profile card">
-            <div class="pic">
-              <img src="assets/headshot.jpg" alt="Headshot of Tinevimbo Mukodza"
-                   onerror="this.style.display='none'; this.parentElement.style.display='grid'; this.parentElement.style.placeItems='center'; this.parentElement.textContent='TM';" />
+        <div class="rightStack">
+          <!-- BIG HEADSHOT BUBBLE -->
+          <div class="profileBubble" aria-label="Profile bubble">
+            <div class="pfp" aria-label="Headshot">
+              <!-- If you upload assets/headshot.jpg, this image will show automatically -->
+              <img src="assets/headshot.jpg" alt="Tinevimbo Mukodza headshot"
+                   onerror="this.remove(); document.getElementById('pfpFallback').style.display='grid';" />
+              <span class="fallback" id="pfpFallback" style="display:none;">TM</span>
             </div>
-            <div>
-              <p class="name">Tinevimbo Mukodza</p>
-              <p class="role">BI / Data Analytics / Systems • Finance × Tech</p>
+
+            <div class="profileMeta">
+              <p class="profileLine"><b>BI / Data Analytics / Systems</b> • Finance × Tech</p>
+
+              <div class="miniRow">
+                <b>Focus</b>
+                <span>KPI design • dashboards • analytics</span>
+              </div>
+              <div class="miniRow">
+                <b>Tools</b>
+                <span>Power BI • SQL • Python • Excel • Tableau</span>
+              </div>
+              <div class="miniRow">
+                <b>Open to</b>
+                <span>Internships & entry-level roles</span>
+              </div>
             </div>
           </div>
 
-          <div class="facts">
-            <div class="factbox">
-              <h3>Focus</h3>
-              <p>KPI design • dashboards • analytics</p>
-            </div>
-            <div class="factbox">
-              <h3>Tooling</h3>
-              <p>Power BI • SQL • Python</p>
-            </div>
-            <div class="factbox">
-              <h3>Open to</h3>
-              <p>Internships & entry-level roles (BI / Data / Systems / FinOps analytics)</p>
-            </div>
-            <div class="factbox">
-              <h3>Quick note</h3>
-              <p>This site is hosted on GitHub Pages. Each project links to a repo with docs, screenshots, and code.</p>
-            </div>
+          <div class="mini">
+            <h3>What I’m looking for</h3>
+            <p>Internships / entry-level roles in BI, Data Analytics, Systems Analysis, FinOps Analytics — where I can ship reporting, dashboards, and decision tools.</p>
+          </div>
+
+          <div class="mini">
+            <h3>Quick note</h3>
+            <p>This site is hosted on GitHub Pages. Each project links to a repo with docs, screenshots, and code.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="projects" aria-label="Projects">
-      <div class="section-head">
+    <!-- PROJECTS -->
+    <section id="projects" class="section" aria-label="Selected Projects">
+      <div class="sectionHead">
         <h2>Selected Projects</h2>
-        <p>Recruiter-friendly summaries with real outcomes.</p>
+        <p class="hint">Recruiter-friendly summaries with real outcomes.</p>
       </div>
 
-      <div class="cards">
+      <div class="grid">
         <article class="card">
-          <div>
-            <h3>AWS FinOps Cloud Cost Optimization Dashboard</h3>
-            <div class="meta">Power BI • FinOps • KPIs</div>
-            <p>Built a cost intelligence dashboard to track AWS spend drivers, tagging health, allocation logic, and optimization insights.</p>
-            <ul class="bullets">
-              <li><b>Context:</b> Low visibility into cost drivers.</li>
-              <li><b>Action:</b> Designed dashboard pages for overview + optimization signals.</li>
-              <li><b>Impact:</b> Enabled clearer cost transparency and faster optimization decisions.</li>
-            </ul>
+          <h3>AWS FinOps Cloud Cost Optimization Dashboard</h3>
+          <p class="meta">Power BI • FinOps • KPIs</p>
+          <p class="desc">
+            Built a cost intelligence dashboard to track AWS spend drivers, tagging health, allocation logic,
+            and optimization insights using KPI engineering and curated measures.
+          </p>
+          <div class="tags">
+            <span class="tag">Power BI</span><span class="tag">DAX Measures</span><span class="tag">KPI Engineering</span><span class="tag">Cloud Cost Analytics</span>
           </div>
-
-          <div class="tagrow" aria-label="Tags">
-            <span class="tag">Power BI</span>
-            <span class="tag">DAX Measures</span>
-            <span class="tag">KPI Engineering</span>
-            <span class="tag">Cloud Cost Analytics</span>
-          </div>
-
           <div class="actions">
-            <a class="btn small" href="https://github.com/tine-mukodza/aws-cloud-cost-optimization-finops-dashboard" target="_blank" rel="noreferrer">View Repo →</a>
+            <a class="btn" href="https://github.com/tine-mukodza/aws-cloud-cost-optimization-finops-dashboard" target="_blank" rel="noopener">View Repo →</a>
           </div>
         </article>
 
         <article class="card">
-          <div>
-            <h3>E-Commerce Revenue Intelligence (SQL Analytics)</h3>
-            <div class="meta">SQL • MySQL • KPI Modeling</div>
-            <p>Designed a relational dataset + analytics queries to explain revenue, margins, customer behavior, and product performance — built like a real BI case.</p>
-            <ul class="bullets">
-              <li><b>Context:</b> Revenue performance lacked structure across products/customers.</li>
-              <li><b>Action:</b> Built schema + analytics layer for core business questions.</li>
-              <li><b>Impact:</b> Clearer insight into drivers and performance trends.</li>
-            </ul>
+          <h3>E-Commerce Revenue Intelligence (SQL Analytics)</h3>
+          <p class="meta">SQL • MySQL • KPI Modeling</p>
+          <p class="desc">
+            Designed a relational dataset + analytics queries to explain revenue, margins, customer behavior,
+            and product performance — built like a real BI case.
+          </p>
+          <div class="tags">
+            <span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">KPI Modeling</span><span class="tag">ERD Design</span>
           </div>
-
-          <div class="tagrow" aria-label="Tags">
-            <span class="tag">SQL</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">KPI Modeling</span>
-            <span class="tag">ERD Design</span>
-          </div>
-
           <div class="actions">
-            <a class="btn small" href="https://github.com/tine-mukodza/ecommerce-revenue-kpi-analytics-sql" target="_blank" rel="noreferrer">View Repo →</a>
+            <a class="btn" href="https://github.com/tine-mukodza/ecommerce-revenue-kpi-analytics-sql" target="_blank" rel="noopener">View Repo →</a>
           </div>
         </article>
 
         <article class="card">
-          <div>
-            <h3>Human-Centered AI Interview Prototype</h3>
-            <div class="meta">HCI • Streamlit • Fairness</div>
-            <p>Built an AI interview prototype that generates resume-aligned questions and measures perceived fairness, relevance, and comfort — designed for HCI-quality presentation.</p>
-            <ul class="bullets">
-              <li><b>Context:</b> Candidates often distrust AI interview tools.</li>
-              <li><b>Action:</b> Created a human-centered flow + scoring + rephrasing options.</li>
-              <li><b>Impact:</b> Improves comfort and perceived fairness in AI-assisted interviews.</li>
-            </ul>
+          <h3>Human-Centered AI Interview Prototype</h3>
+          <p class="meta">HCI • Streamlit • Fairness</p>
+          <p class="desc">
+            Built an AI interview prototype that generates resume-aligned questions and measures perceived fairness,
+            relevance, and comfort — designed for HCI-quality presentation.
+          </p>
+          <div class="tags">
+            <span class="tag">Streamlit</span><span class="tag">Python</span><span class="tag">Fairness</span><span class="tag">UX Research</span>
           </div>
-
-          <div class="tagrow" aria-label="Tags">
-            <span class="tag">Streamlit</span>
-            <span class="tag">Python</span>
-            <span class="tag">Fairness</span>
-            <span class="tag">UX Research</span>
-          </div>
-
           <div class="actions">
-            <a class="btn small" href="https://github.com/tine-mukodza/ai-interview-transparency-hci" target="_blank" rel="noreferrer">View Repo →</a>
-            <a class="btn small primary" href="https://ai-interview-fairness.streamlit.app/" target="_blank" rel="noreferrer">Live Demo →</a>
+            <a class="btn" href="https://github.com/tine-mukodza/ai-interview-transparency-hci" target="_blank" rel="noopener">View Repo →</a>
+            <a class="btn primary" href="https://ai-interview-fairness.streamlit.app/" target="_blank" rel="noopener">Live Demo →</a>
           </div>
-
-          <div style="color: rgba(234,240,255,.50); font-size: 12px;">
-            Note: Demo may sleep sometimes on Streamlit free hosting.
-          </div>
+          <p class="meta" style="margin-top:10px;">Note: Demo may sleep sometimes on Streamlit free hosting.</p>
         </article>
 
         <article class="card">
-          <div>
-            <h3>More projects & documentation</h3>
-            <div class="meta">GitHub</div>
-            <p>For additional repos (ERDs, DFDs, dashboards, prototypes, scripts), see my GitHub profile.</p>
+          <h3>More projects & documentation</h3>
+          <p class="meta">GitHub</p>
+          <p class="desc">
+            For additional repos (ERDs, DFDs, dashboards, prototypes, scripts), see my GitHub profile.
+          </p>
+          <div class="tags">
+            <span class="tag">All Repositories</span><span class="tag">Docs</span><span class="tag">Screenshots</span>
           </div>
-
-          <div class="tagrow" aria-label="Tags">
-            <span class="tag">All Repositories</span>
-            <span class="tag">Docs</span>
-            <span class="tag">Screenshots</span>
-          </div>
-
           <div class="actions">
-            <a class="btn small" href="https://github.com/tine-mukodza?tab=repositories" target="_blank" rel="noreferrer">All Repositories →</a>
+            <a class="btn" href="https://github.com/tine-mukodza?tab=repositories" target="_blank" rel="noopener">All Repositories →</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="skills" aria-label="Skills">
-      <div class="section-head">
+    <!-- SKILLS -->
+    <section id="skills" class="section" aria-label="Skills">
+      <div class="sectionHead">
         <h2>Skills</h2>
-        <p>Tools I use to ship real work.</p>
+        <p class="hint">Tools I use to ship real work.</p>
       </div>
 
-      <div class="skillgrid">
-        <div class="skillrow">
-          <b>Analytics & BI</b>
-          <span>Power BI, KPI Design, Reporting, Dashboarding</span>
-        </div>
-        <div class="skillrow">
-          <b>Data & Databases</b>
-          <span>SQL, MySQL, PostgreSQL, ERDs, DFDs</span>
-        </div>
-        <div class="skillrow">
-          <b>Programming</b>
-          <span>Python (Pandas, NumPy), Automation, Data Apps</span>
-        </div>
-        <div class="skillrow">
-          <b>Systems & Process</b>
-          <span>Requirements, User Stories, Agile/Scrum, Documentation</span>
-        </div>
-        <div class="skillrow">
-          <b>Domain</b>
-          <span>Finance, FinOps, Cost Optimization, Decision Support</span>
+      <div class="grid">
+        <div class="skillsBox">
+          <div class="skillsRow">
+            <span class="tag"><b>Analytics & BI:</b> Power BI, KPI Design, Reporting, Dashboarding</span>
+            <span class="tag"><b>Data & Databases:</b> SQL, MySQL, PostgreSQL, ERDs, DFDs</span>
+            <span class="tag"><b>Programming:</b> Python (Pandas, NumPy), Automation, Data Apps</span>
+            <span class="tag"><b>Systems:</b> Requirements, User Stories, Agile/Scrum, Documentation</span>
+            <span class="tag"><b>Extra:</b> Excel, Tableau</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="contact" aria-label="Contact">
-      <div class="section-head">
+    <!-- CONTACT -->
+    <section id="contact" class="section" aria-label="Contact">
+      <div class="sectionHead">
         <h2>Contact</h2>
-        <p>Open to internships and entry-level roles.</p>
+        <p class="hint">Open to internships and entry-level roles.</p>
       </div>
 
-      <div class="contact">
-        <div class="left">
-          Email: <a href="mailto:tinevimbo@pace.edu">tinevimbo@pace.edu</a><br/>
-          LinkedIn: <a href="https://www.linkedin.com/in/tinevimbo/" target="_blank" rel="noreferrer">linkedin.com/in/tinevimbo</a><br/>
-          GitHub: <a href="https://github.com/tine-mukodza" target="_blank" rel="noreferrer">github.com/tine-mukodza</a>
-        </div>
-        <div style="color: rgba(234,240,255,.45);">
-          <span id="year"></span> • Built on GitHub Pages
+      <div class="grid">
+        <div class="skillsBox">
+          <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.6;">
+            <b>Email:</b> tinevimbo@pace.edu<br/>
+            <b>LinkedIn:</b> <a href="https://www.linkedin.com/in/tinevimbo/" target="_blank" rel="noopener">linkedin.com/in/tinevimbo</a><br/>
+            <b>GitHub:</b> <a href="https://github.com/tine-mukodza" target="_blank" rel="noopener">github.com/tine-mukodza</a>
+          </p>
         </div>
       </div>
     </section>
 
     <footer>
-      <div>© <span id="year2"></span> Tinevimbo Mukodza</div>
-      <div style="opacity:.8">Last updated: <span id="lastUpdated"></span></div>
+      <span>© <span id="year"></span> Tinevimbo Mukodza</span>
+      <span>Built on GitHub Pages</span>
     </footer>
   </div>
 
   <script>
-    // Years
-    const y = new Date().getFullYear();
-    document.getElementById('year').textContent = y;
-    document.getElementById('year2').textContent = y;
-
-    // Last updated (nice touch for recruiters)
-    const d = new Date(document.lastModified);
-    document.getElementById('lastUpdated').textContent =
-      d.toLocaleDateString(undefined, { year:'numeric', month:'short', day:'2-digit' });
-
-    // Resume guard: if you haven't uploaded assets/resume.pdf yet, show a helpful message.
-    const resumeBtn = document.getElementById('resumeBtn');
-    resumeBtn?.addEventListener('click', async (e) => {
-      try {
-        const res = await fetch('assets/resume.pdf', { method: 'HEAD' });
-        if (!res.ok) {
-          e.preventDefault();
-          alert("Resume not found yet. Upload your PDF as: tine-mukodza.github.io/assets/resume.pdf");
-        }
-      } catch {
-        // If fetch fails, let the browser try normally.
-      }
-    });
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
