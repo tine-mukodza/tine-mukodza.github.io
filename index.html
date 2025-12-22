@@ -8,37 +8,35 @@
   <meta name="description" content="Tinevimbo Mukodza — Business & Data Systems Analyst (Finance × Technology × Analytics). BI, SQL analytics, Power BI, and data systems for real stakeholders." />
 
   <style>
-    /* =========================================================
-       Sleek recruiter UI (less clutter, strong hierarchy, mobile-first)
-       ========================================================= */
+    /* =========================
+       Sleek recruiter UI (clean, less clutter, mobile-first)
+       ========================= */
     :root{
       --bg0:#060A12;
       --bg1:#0A1020;
 
       --panel: rgba(16, 22, 38, .62);
-      --panel2: rgba(10, 14, 24, .55);
+      --panel2: rgba(10, 14, 26, .55);
 
       --stroke: rgba(255,255,255,.10);
       --stroke2: rgba(255,255,255,.14);
 
       --text: rgba(255,255,255,.92);
       --muted: rgba(255,255,255,.72);
-      --muted2: rgba(255,255,255,.55);
+      --muted2: rgba(255,255,255,.56);
 
       --shadow: 0 18px 60px rgba(0,0,0,.45);
-      --shadow2: 0 10px 28px rgba(0,0,0,.34);
+      --shadow2: 0 10px 30px rgba(0,0,0,.35);
 
       --radius: 18px;
       --radius2: 26px;
 
       --max: 1120px;
 
-      /* Accent (subtle, professional) */
-      --a1: rgba(56, 189, 248, 1);
-      --a2: rgba(99, 102, 241, 1);
-      --ring: rgba(56,189,248,.35);
-
-      --cardPad: 16px;
+      /* Accent (subtle, not neon) */
+      --a1: rgba(56,189,248,1);
+      --a2: rgba(99,102,241,1);
+      --ring: rgba(56,189,248,.32);
     }
 
     *{ box-sizing: border-box; }
@@ -47,17 +45,17 @@
       margin:0;
       color:var(--text);
       background:
-        radial-gradient(1200px 820px at 12% 14%, rgba(99,102,241,.18), transparent 56%),
-        radial-gradient(1100px 900px at 82% 10%, rgba(56,189,248,.15), transparent 55%),
+        radial-gradient(1100px 700px at 12% 14%, rgba(99,102,241,.18), transparent 58%),
+        radial-gradient(1000px 800px at 84% 10%, rgba(56,189,248,.14), transparent 58%),
         radial-gradient(900px 700px at 65% 78%, rgba(34,211,238,.10), transparent 60%),
         linear-gradient(180deg, var(--bg0), var(--bg1));
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      line-height: 1.45;
+      line-height: 1.5;
       overflow-x:hidden;
     }
 
     a{ color:inherit; text-decoration:none; }
-    a:focus-visible, button:focus-visible, summary:focus-visible{
+    a:focus-visible, button:focus-visible{
       outline:none;
       box-shadow: 0 0 0 4px var(--ring);
       border-color: rgba(56,189,248,.55) !important;
@@ -72,13 +70,13 @@
     .grain{
       position:fixed; inset:0;
       pointer-events:none;
-      opacity:.10;
+      opacity:.09;
       mix-blend-mode: overlay;
       background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/></filter><rect width="260" height="260" filter="url(%23n)" opacity=".55"/></svg>');
     }
 
     /* =========================
-       Header (clean, compact on mobile)
+       Header (clean + compact on mobile)
        ========================= */
     .siteHeader{
       position:sticky;
@@ -87,19 +85,20 @@
       padding:14px 0;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: linear-gradient(180deg, rgba(6,10,18,.82), rgba(6,10,18,.46));
+      background: linear-gradient(180deg, rgba(6,10,18,.82), rgba(6,10,18,.40));
       border-bottom: 1px solid rgba(255,255,255,.06);
-      transition: padding .22s ease, background .22s ease;
+      transition: padding .20s ease, background .20s ease;
     }
     .siteHeader.is-scrolled{
       padding:10px 0;
-      background: linear-gradient(180deg, rgba(6,10,18,.92), rgba(6,10,18,.58));
+      background: linear-gradient(180deg, rgba(6,10,18,.92), rgba(6,10,18,.56));
     }
+
     .navRow{
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:14px;
+      gap:12px;
     }
 
     .brand{
@@ -109,39 +108,36 @@
       min-width: 240px;
     }
     .brandMark{
-      width:38px; height:38px;
-      border-radius: 999px;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(255,255,255,.18), transparent 55%),
-        linear-gradient(135deg, rgba(99,102,241,.35), rgba(56,189,248,.22));
-      border: 1px solid rgba(255,255,255,.14);
-      box-shadow: 0 10px 24px rgba(0,0,0,.35);
-      overflow:hidden;
+      width:40px; height:40px;
+      border-radius:999px;
       display:grid;
       place-items:center;
+      border: 1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.18), transparent 55%),
+        linear-gradient(135deg, rgba(99,102,241,.30), rgba(56,189,248,.20));
+      box-shadow: 0 10px 24px rgba(0,0,0,.35);
       flex:0 0 auto;
-      font-weight: 850;
-      color: rgba(255,255,255,.88);
-      letter-spacing: .2px;
+      font-weight: 900;
+      letter-spacing:.6px;
+      color: rgba(255,255,255,.90);
+      user-select:none;
     }
-    /* IMPORTANT: keep header mark as initials to avoid duplicate headshot clutter */
-    .brandMark::after{ content:"TM"; }
 
     .brandText{
       display:flex;
       flex-direction:column;
       gap:2px;
-      line-height:1.1;
+      line-height:1.15;
       min-width:0;
     }
     .brandText .name{
-      font-weight: 850;
+      font-weight: 900;
       letter-spacing: .2px;
       font-size: 14px;
       white-space:nowrap;
       overflow:hidden;
       text-overflow:ellipsis;
-      max-width: 320px;
     }
     .brandText .tag{
       font-size: 12px;
@@ -149,26 +145,25 @@
       white-space:nowrap;
       overflow:hidden;
       text-overflow:ellipsis;
-      max-width: 360px;
     }
 
     .navLinks{
       display:flex;
       align-items:center;
-      gap:6px;
+      gap:4px;
     }
     .navLinks a{
       padding:10px 12px;
-      border-radius: 999px;
-      border: 1px solid transparent;
+      border-radius:999px;
+      border:1px solid transparent;
       color: var(--muted);
       font-size: 13px;
-      transition: background .18s ease, border-color .18s ease, color .18s ease;
+      transition: background .16s ease, border-color .16s ease, color .16s ease;
     }
     .navLinks a:hover{
       background: rgba(255,255,255,.06);
       border-color: rgba(255,255,255,.10);
-      color: rgba(255,255,255,.90);
+      color: rgba(255,255,255,.92);
     }
 
     .navCtas{
@@ -188,10 +183,10 @@
       border:1px solid rgba(255,255,255,.12);
       background: rgba(255,255,255,.06);
       color: rgba(255,255,255,.90);
-      font-weight: 650;
+      font-weight: 700;
       font-size: 13px;
       box-shadow: 0 10px 22px rgba(0,0,0,.22);
-      transition: transform .12s ease, background .18s ease, border-color .18s ease;
+      transition: transform .12s ease, background .16s ease, border-color .16s ease;
       user-select:none;
       cursor:pointer;
       white-space:nowrap;
@@ -204,14 +199,22 @@
     .btn.primary{
       border-color: rgba(56,189,248,.35);
       background:
-        radial-gradient(80% 120% at 30% 20%, rgba(255,255,255,.16), transparent 60%),
-        linear-gradient(135deg, rgba(56,189,248,.28), rgba(99,102,241,.20));
+        radial-gradient(80% 120% at 30% 20%, rgba(255,255,255,.14), transparent 60%),
+        linear-gradient(135deg, rgba(56,189,248,.28), rgba(99,102,241,.22));
     }
     .btn.ghost{
       background: transparent;
       box-shadow:none;
     }
-    .btn .icon{ width:14px; height:14px; display:inline-block; }
+    .btn.small{
+      padding:9px 12px;
+      font-size: 12.5px;
+      box-shadow: none;
+    }
+    .btnIcon{
+      width:14px; height:14px; display:inline-grid; place-items:center;
+      opacity:.95;
+    }
 
     /* Mobile menu */
     .menuBtn{ display:none; padding:10px 12px; }
@@ -225,7 +228,9 @@
       box-shadow: var(--shadow2);
     }
     .mobileMenu a{
-      display:block;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
       padding:12px 12px;
       border-radius: 14px;
       color: rgba(255,255,255,.90);
@@ -237,21 +242,18 @@
     }
 
     /* =========================
-       Main
+       Hero (less clutter, better hierarchy)
        ========================= */
-    main{ padding: 26px 0 54px; }
+    main{ padding: 26px 0 56px; }
 
-    /* =========================
-       Hero (less clutter: fewer chips, clearer CTA)
-       ========================= */
     .hero{
       margin-top: 18px;
       padding: 26px;
       border-radius: var(--radius2);
       border: 1px solid rgba(255,255,255,.10);
       background:
-        radial-gradient(900px 600px at 15% 20%, rgba(99,102,241,.16), transparent 60%),
-        radial-gradient(900px 600px at 85% 15%, rgba(56,189,248,.12), transparent 58%),
+        radial-gradient(900px 560px at 18% 18%, rgba(99,102,241,.16), transparent 60%),
+        radial-gradient(880px 560px at 86% 14%, rgba(56,189,248,.12), transparent 58%),
         rgba(255,255,255,.03);
       box-shadow: var(--shadow);
       position:relative;
@@ -260,14 +262,14 @@
     .hero::after{
       content:"";
       position:absolute; inset:-2px;
-      background: radial-gradient(600px 320px at 30% 8%, rgba(255,255,255,.07), transparent 52%);
+      background: radial-gradient(620px 340px at 30% 8%, rgba(255,255,255,.07), transparent 52%);
       pointer-events:none;
     }
 
     .heroGrid{
       display:grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 20px;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 18px;
       align-items: start;
       position:relative;
       z-index:1;
@@ -283,21 +285,21 @@
     .dot{
       width:8px; height:8px; border-radius:999px;
       background: rgba(56,189,248,.95);
-      box-shadow: 0 0 0 4px rgba(56,189,248,.18);
+      box-shadow: 0 0 0 4px rgba(56,189,248,.16);
       flex:0 0 auto;
     }
 
     .heroTitle{
-      margin: 12px 0 10px;
-      font-size: clamp(34px, 4.1vw, 56px);
+      margin: 14px 0 10px;
+      font-size: clamp(34px, 4.2vw, 56px);
       line-height: 1.02;
       letter-spacing: -0.9px;
       font-weight: 950;
     }
     .heroSub{
       color: var(--muted);
-      max-width: 62ch;
-      margin: 0 0 14px;
+      max-width: 60ch;
+      margin: 0 0 16px;
       font-size: 16px;
     }
 
@@ -305,15 +307,15 @@
       display:flex;
       gap:10px;
       flex-wrap:wrap;
-      margin: 16px 0 12px;
+      margin: 18px 0 12px;
     }
 
-    /* keep chips minimal to reduce clutter */
+    /* Make chips less noisy: fewer, tighter */
     .chipRow{
       display:flex;
       flex-wrap:wrap;
       gap:10px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
     .chip{
       display:inline-flex;
@@ -321,25 +323,24 @@
       gap:8px;
       padding:8px 10px;
       border-radius: 999px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.05);
-      color: rgba(255,255,255,.78);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.76);
       font-size: 12px;
       white-space:nowrap;
     }
-
     .noteLine{
       margin-top: 10px;
       color: rgba(255,255,255,.50);
       font-size: 12px;
     }
 
-    /* Quick-scan card (only one headshot on the page) */
+    /* Recruiter quick scan (right) — show headshot ONCE here (desktop) */
     .sideCard{
       border-radius: 22px;
       border: 1px solid rgba(255,255,255,.10);
       background:
-        radial-gradient(520px 320px at 30% 10%, rgba(255,255,255,.08), transparent 62%),
+        radial-gradient(520px 320px at 30% 10%, rgba(255,255,255,.07), transparent 60%),
         rgba(10,14,24,.56);
       box-shadow: 0 18px 44px rgba(0,0,0,.35);
       overflow:hidden;
@@ -352,19 +353,19 @@
       border-bottom: 1px solid rgba(255,255,255,.07);
     }
     .pfp{
-      width:56px; height:56px;
+      width:46px; height:46px;
       border-radius: 999px;
       border:1px solid rgba(255,255,255,.16);
       overflow:hidden;
       background: rgba(255,255,255,.06);
       flex:0 0 auto;
-      box-shadow: 0 12px 26px rgba(0,0,0,.30);
+      box-shadow: 0 12px 26px rgba(0,0,0,.26);
     }
     .pfp img{ width:100%; height:100%; object-fit:cover; display:block; }
 
     .sideTop .miniTitle{
-      font-weight: 900;
-      letter-spacing: .2px;
+      font-weight: 950;
+      letter-spacing: .1px;
       font-size: 14px;
       margin:0;
     }
@@ -394,27 +395,27 @@
       letter-spacing: .6px;
       text-transform: uppercase;
       color: rgba(255,255,255,.55);
-      font-weight: 800;
-      flex:0 0 auto;
+      font-weight: 850;
     }
     .fact .v{
       font-size: 12.5px;
       color: rgba(255,255,255,.82);
       text-align:right;
-      max-width: 34ch;
+      max-width: 32ch;
     }
 
     /* =========================
-       Sections
+       Sections + cards
        ========================= */
     section{ scroll-margin-top: 92px; }
     .section{ margin-top: 28px; }
+
     .sectionHead{
       display:flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      margin: 0 0 14px;
+      margin: 0 0 12px;
     }
     .sectionHead h2{
       margin:0;
@@ -438,36 +439,36 @@
       border-radius: var(--radius);
       border: 1px solid rgba(255,255,255,.10);
       background:
-        radial-gradient(600px 320px at 30% 15%, rgba(255,255,255,.07), transparent 58%),
+        radial-gradient(600px 320px at 30% 15%, rgba(255,255,255,.06), transparent 58%),
         rgba(10,14,24,.52);
       box-shadow: var(--shadow2);
-      padding: var(--cardPad);
-      transition: transform .15s ease, border-color .18s ease, background .18s ease;
+      padding: 14px;
+      transition: transform .14s ease, border-color .16s ease, background .16s ease;
       overflow:hidden;
     }
     .card:hover{
       transform: translateY(-2px);
       border-color: rgba(255,255,255,.16);
       background:
-        radial-gradient(600px 320px at 30% 15%, rgba(255,255,255,.09), transparent 58%),
+        radial-gradient(600px 320px at 30% 15%, rgba(255,255,255,.08), transparent 58%),
         rgba(10,14,24,.58);
     }
 
-    /* Project cover image */
-    .cover{
+    /* Project thumbnail (makes cards feel premium) */
+    .thumb{
       border-radius: 14px;
       border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.04);
+      background: rgba(255,255,255,.03);
       overflow:hidden;
+      aspect-ratio: 16 / 8;
       margin-bottom: 12px;
-      aspect-ratio: 16/8;
-      box-shadow: 0 10px 26px rgba(0,0,0,.25);
+      box-shadow: 0 12px 26px rgba(0,0,0,.26);
     }
-    .cover img{
+    .thumb img{
       width:100%;
       height:100%;
-      display:block;
       object-fit: cover;
+      display:block;
     }
 
     .card h3{
@@ -486,6 +487,7 @@
       color: var(--muted);
       font-size: 13px;
     }
+
     .tagRow{
       display:flex;
       flex-wrap:wrap;
@@ -506,14 +508,6 @@
       gap:10px;
       flex-wrap:wrap;
       align-items:center;
-    }
-    .cardActions .btn{
-      padding:9px 12px;
-      font-size: 12.5px;
-      box-shadow:none;
-    }
-    .cardActions .btn.primary{
-      box-shadow: 0 12px 24px rgba(0,0,0,.22);
     }
 
     /* Experience / Education list */
@@ -536,7 +530,7 @@
       margin-top: 4px;
     }
     .when{
-      color: rgba(255,255,255,.68);
+      color: rgba(255,255,255,.70);
       font-size: 12px;
       padding: 7px 10px;
       border-radius: 999px;
@@ -594,9 +588,9 @@
       gap: 10px;
     }
 
-    /* =========================================================
-       Responsive (make mobile feel less cluttered)
-       ========================================================= */
+    /* =========================
+       Responsive (fix mobile clutter)
+       ========================= */
     @media (max-width: 980px){
       .heroGrid{ grid-template-columns: 1fr; }
       .grid{ grid-template-columns: 1fr; }
@@ -605,34 +599,40 @@
     }
 
     @media (max-width: 720px){
-      .container{ width:min(var(--max), calc(100% - 28px)); }
+      .container{ width: min(var(--max), calc(100% - 28px)); }
+
       .navLinks{ display:none; }
       .menuBtn{ display:inline-flex; }
 
-      /* reduce header clutter */
-      .brandText .tag{ display:none; }
-      .brandText .name{ max-width: 170px; }
-      .navCtas .btn.ghost{ display:none; } /* hide GitHub button; keep Resume + menu */
-      .btn{ padding:10px 12px; }
-      .btn.primary{ padding:10px 12px; }
+      /* Mobile header: remove extra CTAs to reduce clutter */
+      .navCtas .btn.ghost{ display:none; }
+      .navCtas .btn.primary{ padding:9px 12px; font-size:12.5px; }
+      .brandText .tag{ display:none; } /* keep header clean */
+      .brandMark{ width:36px; height:36px; }
 
-      .hero{ padding: 18px; }
-      .heroTitle{ letter-spacing: -0.6px; }
+      .hero{ padding: 18px; margin-top: 14px; }
+      .heroTitle{ letter-spacing: -0.6px; font-size: clamp(30px, 9.2vw, 40px); }
       .heroSub{ font-size: 15px; }
 
-      /* fewer chips on mobile (only 2 lines max) */
-      .chipRow .chip:nth-child(n+4){ display:none; }
+      /* CTAs: 2-per-row layout */
+      .ctaRow{ gap:10px; }
+      .ctaRow .btn{ flex: 1 1 calc(50% - 10px); justify-content:center; }
+      .ctaRow .btn.primary{ flex: 1 1 100%; } /* primary on its own row */
 
-      /* quick scan collapsible on mobile */
-      .sideCard{ border-radius: 18px; }
-      .facts{ padding: 10px 12px 12px; }
-      .fact .v{ max-width: 26ch; }
+      /* Chips: reduce density */
+      .chipRow{ gap:8px; }
+      .chip{
+        font-size: 11.5px;
+        padding: 7px 9px;
+      }
+
+      /* Quick scan: remove photo on mobile to reduce repetition/clutter */
+      .pfp{ display:none; }
 
       section{ scroll-margin-top: 84px; }
       .skillsGrid{ grid-template-columns: 1fr; }
     }
 
-    /* Optional: reduce motion */
     @media (prefers-reduced-motion: reduce){
       *{ transition:none !important; scroll-behavior:auto !important; }
       .card:hover{ transform:none; }
@@ -649,7 +649,7 @@
     <div class="container">
       <div class="navRow">
         <a class="brand" href="#top" aria-label="Go to top">
-          <span class="brandMark" aria-hidden="true"></span>
+          <span class="brandMark" aria-hidden="true">TM</span>
           <span class="brandText">
             <span class="name">Tinevimbo Mukodza</span>
             <span class="tag">Business & Data Systems Analyst • Finance × Tech × Analytics</span>
@@ -666,24 +666,26 @@
 
         <div class="navCtas">
           <a class="btn ghost" href="https://github.com/tine-mukodza" target="_blank" rel="noreferrer">
-            <span class="icon" aria-hidden="true">↗</span> GitHub
+            <span class="btnIcon" aria-hidden="true">↗</span> GitHub
           </a>
           <a class="btn primary" href="assets/resume.pdf" target="_blank" rel="noreferrer">
-            <span class="icon" aria-hidden="true">⤓</span> Resume (PDF)
+            <span class="btnIcon" aria-hidden="true">⤓</span> Resume (PDF)
           </a>
-          <button class="btn menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+          <button class="btn menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+            ☰
+          </button>
         </div>
       </div>
 
       <div class="mobileMenu" id="mobileMenu" aria-label="Mobile menu">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-        <a href="https://www.linkedin.com/in/tinevimbo" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a href="https://github.com/tine-mukodza" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a href="assets/resume.pdf" target="_blank" rel="noreferrer">Resume (PDF) ↗</a>
+        <a href="#projects">Projects <span aria-hidden="true">→</span></a>
+        <a href="#experience">Experience <span aria-hidden="true">→</span></a>
+        <a href="#education">Education <span aria-hidden="true">→</span></a>
+        <a href="#skills">Skills <span aria-hidden="true">→</span></a>
+        <a href="#contact">Contact <span aria-hidden="true">→</span></a>
+        <a href="https://www.linkedin.com/in/tinevimbo" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/tine-mukodza" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="assets/resume.pdf" target="_blank" rel="noreferrer">Resume (PDF) <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </header>
@@ -699,15 +701,20 @@
           </div>
 
           <h1 class="heroTitle">I build analytics, dashboards, and data systems that turn messy operations into clear decisions.</h1>
-
           <p class="heroSub">
             KPI design, SQL analytics, and Power BI modeling — built for real stakeholders, not just demos.
           </p>
 
           <div class="ctaRow">
-            <a class="btn primary" href="#projects"><span class="icon" aria-hidden="true">→</span> View projects</a>
-            <a class="btn" href="https://www.linkedin.com/in/tinevimbo" target="_blank" rel="noreferrer"><span class="icon" aria-hidden="true">↗</span> LinkedIn</a>
-            <a class="btn" href="assets/resume.pdf" target="_blank" rel="noreferrer"><span class="icon" aria-hidden="true">⤓</span> Resume</a>
+            <a class="btn primary" href="#projects">
+              <span class="btnIcon" aria-hidden="true">→</span> View projects
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/tinevimbo" target="_blank" rel="noreferrer">
+              <span class="btnIcon" aria-hidden="true">↗</span> LinkedIn
+            </a>
+            <a class="btn" href="assets/resume.pdf" target="_blank" rel="noreferrer">
+              <span class="btnIcon" aria-hidden="true">⤓</span> Resume
+            </a>
           </div>
 
           <div class="chipRow" aria-label="Core focus tags">
@@ -725,9 +732,8 @@
 
         <aside class="sideCard" aria-label="Recruiter quick scan">
           <div class="sideTop">
-            <!-- ONLY place we show the headshot (avoid seeing it twice) -->
             <div class="pfp" aria-hidden="true">
-              <img src="assets/headshot.jpg" alt="Tinevimbo Mukodza headshot" onerror="this.remove();" />
+              <img src="assets/headshot.jpg" alt="Tinevimbo Mukodza headshot" loading="lazy" onerror="this.closest('.pfp').style.display='none';" />
             </div>
             <div>
               <p class="miniTitle">Open to internships & entry-level roles</p>
@@ -736,10 +742,22 @@
           </div>
 
           <div class="facts">
-            <div class="fact"><div class="k">Focus</div><div class="v">Dashboards • reporting • decision support</div></div>
-            <div class="fact"><div class="k">Tools</div><div class="v">Power BI • SQL • Python • Excel</div></div>
-            <div class="fact"><div class="k">Strength</div><div class="v">Finance + analytics + systems thinking</div></div>
-            <div class="fact"><div class="k">Location</div><div class="v">Queens, NY</div></div>
+            <div class="fact">
+              <div class="k">Focus</div>
+              <div class="v">Dashboards • reporting • decision support</div>
+            </div>
+            <div class="fact">
+              <div class="k">Tools</div>
+              <div class="v">Power BI • SQL • Python • Excel</div>
+            </div>
+            <div class="fact">
+              <div class="k">Strength</div>
+              <div class="v">Finance + analytics + systems thinking</div>
+            </div>
+            <div class="fact">
+              <div class="k">Location</div>
+              <div class="v">Queens, NY</div>
+            </div>
           </div>
         </aside>
       </div>
@@ -754,8 +772,9 @@
 
       <div class="grid">
         <article class="card">
-          <div class="cover" aria-hidden="true">
-            <img src="assets/overview_page.png" alt="" onerror="this.closest('.cover').style.display='none';" />
+          <div class="thumb">
+            <img src="assets/overview_page.png" alt="AWS FinOps dashboard overview thumbnail" loading="lazy"
+                 onerror="this.closest('.thumb').style.display='none';" />
           </div>
           <h3>AWS FinOps Cloud Cost Optimization Dashboard</h3>
           <div class="meta">Power BI • FinOps • KPI Engineering</div>
@@ -769,13 +788,16 @@
             <span class="tag">KPI design</span>
           </div>
           <div class="cardActions">
-            <a class="btn primary" href="https://github.com/tine-mukodza/aws-cloud-cost-optimization-finops-dashboard" target="_blank" rel="noreferrer">View repo ↗</a>
+            <a class="btn primary small" href="https://github.com/tine-mukodza/aws-cloud-cost-optimization-finops-dashboard" target="_blank" rel="noreferrer">
+              View repo <span class="btnIcon" aria-hidden="true">↗</span>
+            </a>
           </div>
         </article>
 
         <article class="card">
-          <div class="cover" aria-hidden="true">
-            <img src="assets/ecommerce-sql.png" alt="" onerror="this.closest('.cover').style.display='none';" />
+          <div class="thumb">
+            <img src="assets/ecommerce-sql.png" alt="E-commerce SQL analytics thumbnail" loading="lazy"
+                 onerror="this.closest('.thumb').style.display='none';" />
           </div>
           <h3>E-Commerce Revenue Intelligence (SQL Analytics)</h3>
           <div class="meta">SQL • MySQL • KPI Modeling</div>
@@ -789,13 +811,16 @@
             <span class="tag">ER design</span>
           </div>
           <div class="cardActions">
-            <a class="btn primary" href="https://github.com/tine-mukodza/ecommerce-revenue-kpi-analytics-sql" target="_blank" rel="noreferrer">View repo ↗</a>
+            <a class="btn primary small" href="https://github.com/tine-mukodza/ecommerce-revenue-kpi-analytics-sql" target="_blank" rel="noreferrer">
+              View repo <span class="btnIcon" aria-hidden="true">↗</span>
+            </a>
           </div>
         </article>
 
         <article class="card">
-          <div class="cover" aria-hidden="true">
-            <img src="assets/hci-ai.png" alt="" onerror="this.closest('.cover').style.display='none';" />
+          <div class="thumb">
+            <img src="assets/hci-ai.png" alt="Human-centered AI interview prototype thumbnail" loading="lazy"
+                 onerror="this.closest('.thumb').style.display='none';" />
           </div>
           <h3>Human-Centered AI Interview Prototype</h3>
           <div class="meta">HCI • Streamlit • Fairness & transparency</div>
@@ -809,8 +834,12 @@
             <span class="tag">AI transparency</span>
           </div>
           <div class="cardActions">
-            <a class="btn" href="https://github.com/tine-mukodza/ai-interview-transparency-hci" target="_blank" rel="noreferrer">View repo ↗</a>
-            <a class="btn primary" href="https://ai-interview-fairness.streamlit.app/" target="_blank" rel="noreferrer">Live demo ↗</a>
+            <a class="btn small" href="https://github.com/tine-mukodza/ai-interview-transparency-hci" target="_blank" rel="noreferrer">
+              View repo <span class="btnIcon" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn primary small" href="https://ai-interview-fairness.streamlit.app/" target="_blank" rel="noreferrer">
+              Live demo <span class="btnIcon" aria-hidden="true">↗</span>
+            </a>
           </div>
           <div class="noteLine">Note: demo may sleep sometimes on free Streamlit hosting.</div>
         </article>
@@ -827,7 +856,9 @@
             <span class="tag">Screenshots</span>
           </div>
           <div class="cardActions">
-            <a class="btn primary" href="https://github.com/tine-mukodza" target="_blank" rel="noreferrer">Open GitHub ↗</a>
+            <a class="btn primary small" href="https://github.com/tine-mukodza" target="_blank" rel="noreferrer">
+              Open GitHub <span class="btnIcon" aria-hidden="true">↗</span>
+            </a>
           </div>
         </article>
       </div>
@@ -959,8 +990,8 @@
             <b>GitHub:</b> <a href="https://github.com/tine-mukodza" target="_blank" rel="noreferrer">github.com/tine-mukodza ↗</a>
           </p>
           <div class="cardActions">
-            <a class="btn primary" href="mailto:tine.mukodza@pace.edu">Email me</a>
-            <a class="btn" href="assets/resume.pdf" target="_blank" rel="noreferrer">Resume ↗</a>
+            <a class="btn primary small" href="mailto:tine.mukodza@pace.edu">Email me</a>
+            <a class="btn small" href="assets/resume.pdf" target="_blank" rel="noreferrer">Resume <span class="btnIcon" aria-hidden="true">↗</span></a>
           </div>
         </article>
 
