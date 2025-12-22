@@ -3,226 +3,267 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tinevimbo Mukodza | Business & Data Systems Analyst</title>
-  <meta name="description" content="Portfolio of Tinevimbo Mukodza — BI, Analytics, SQL, Python, Power BI, Systems." />
+  <title>Tinevimbo Mukodza — Portfolio</title>
+  <meta name="description" content="Business & Data Systems Analyst | Finance × Technology × Analytics | BI, SQL, Python, Power BI" />
 
   <style>
     :root{
-      --bg: #0b1020;
-      --card: rgba(255,255,255,0.06);
-      --card2: rgba(255,255,255,0.09);
-      --text: rgba(255,255,255,0.92);
-      --muted: rgba(255,255,255,0.70);
-      --muted2: rgba(255,255,255,0.55);
-      --line: rgba(255,255,255,0.12);
-      --accent: #7c3aed;   /* purple */
-      --accent2:#22c55e;   /* green */
-      --accent3:#38bdf8;   /* blue */
-      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --bg:#070A12;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.12);
+      --text:#EAF0FF;
+      --muted: rgba(234,240,255,.72);
+      --muted2: rgba(234,240,255,.56);
+      --accent:#7C5CFF;
+      --accent2:#20D3C2;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
       --radius: 18px;
-      --max: 1020px;
+      --radius2: 22px;
+      --max: 1080px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
     }
 
-    * { box-sizing: border-box; }
+    *{box-sizing:border-box}
     body{
       margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      color: var(--text);
+      font-family: var(--sans);
       background:
-        radial-gradient(1000px 500px at 20% -10%, rgba(124,58,237,.35), transparent 60%),
-        radial-gradient(900px 450px at 85% 10%, rgba(56,189,248,.25), transparent 55%),
-        radial-gradient(900px 450px at 50% 110%, rgba(34,197,94,.20), transparent 55%),
+        radial-gradient(1200px 800px at 20% 10%, rgba(124,92,255,.25), transparent 55%),
+        radial-gradient(900px 600px at 80% 20%, rgba(32,211,194,.18), transparent 50%),
+        radial-gradient(800px 600px at 50% 110%, rgba(124,92,255,.18), transparent 55%),
         var(--bg);
-      line-height: 1.55;
+      color: var(--text);
+      line-height: 1.45;
     }
 
-    a{ color: inherit; text-decoration: none; }
-    a:hover{ text-decoration: underline; }
-
-    .wrap{ max-width: var(--max); margin: 0 auto; padding: 28px 18px 80px; }
-
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width: var(--max); margin:0 auto; padding: 28px 18px 70px;}
     .nav{
+      position: sticky; top: 12px; z-index: 20;
       display:flex; align-items:center; justify-content:space-between;
-      gap:12px; padding: 10px 6px; margin-bottom: 26px;
+      padding: 12px 14px;
+      background: rgba(10,12,20,.62);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
     }
-    .brand{
-      display:flex; align-items:center; gap:10px;
-      letter-spacing: .2px;
+
+    .brand{display:flex; align-items:center; gap:10px;}
+    .avatar{
+      width: 34px; height: 34px; border-radius: 12px;
+      background:
+        radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,.35), transparent 60%),
+        linear-gradient(135deg, rgba(124,92,255,1), rgba(32,211,194,1));
+      display:grid; place-items:center;
+      font-weight: 800;
+      letter-spacing: .5px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.22);
     }
-    .dot{
-      width:10px; height:10px; border-radius:999px;
-      background: linear-gradient(135deg, var(--accent), var(--accent3));
-      box-shadow: 0 0 0 5px rgba(124,58,237,.12);
-    }
-    .brand strong{ font-weight: 700; }
-    .navlinks{ display:flex; gap:16px; flex-wrap:wrap; }
-    .navlinks a{ color: var(--muted); font-size: 14px; }
-    .navlinks a:hover{ color: var(--text); text-decoration:none; }
+    .brand .name{font-weight: 700; font-size: 14px;}
+    .brand .role{font-size: 12px; color: var(--muted2);}
+    .navlinks{display:flex; gap:16px; align-items:center; font-size: 13px; color: var(--muted);}
+    .navlinks a{padding: 8px 10px; border-radius: 999px;}
+    .navlinks a:hover{background: rgba(255,255,255,.06); color: var(--text);}
 
     .hero{
-      border: 1px solid var(--line);
-      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      margin-top: 22px;
+      padding: 34px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
       box-shadow: var(--shadow);
-      border-radius: calc(var(--radius) + 6px);
-      padding: 26px;
+      position: relative;
       overflow:hidden;
-      position:relative;
     }
     .hero:before{
       content:"";
       position:absolute; inset:-2px;
       background:
-        radial-gradient(600px 120px at 20% 0%, rgba(124,58,237,.25), transparent 60%),
-        radial-gradient(500px 160px at 90% 30%, rgba(56,189,248,.20), transparent 60%);
+        radial-gradient(450px 220px at 20% 15%, rgba(124,92,255,.28), transparent 60%),
+        radial-gradient(520px 260px at 75% 5%, rgba(32,211,194,.18), transparent 55%);
       pointer-events:none;
-      filter: blur(0.2px);
+      filter: blur(0px);
+      opacity: .9;
     }
-    .hero > *{ position:relative; }
+    .hero > *{position: relative;}
+    h1{
+      margin:0 0 12px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .subtitle{
+      margin: 0 0 18px;
+      color: var(--muted);
+      max-width: 70ch;
+      font-size: 14px;
+    }
 
-    h1{ margin: 0 0 6px; font-size: 34px; letter-spacing: -0.6px; }
-    .titleline{ color: var(--muted); font-weight: 600; }
-    .subtitle{ color: var(--muted); margin-top: 10px; max-width: 72ch; }
-
-    .chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top: 14px; }
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin: 10px 0 18px;}
     .chip{
-      font-size: 12px; color: rgba(255,255,255,.82);
-      border: 1px solid var(--line);
+      font-size: 12px; color: rgba(234,240,255,.82);
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
       background: rgba(255,255,255,.05);
-      padding: 6px 10px; border-radius: 999px;
     }
 
-    .cta{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 16px; }
+    .btns{display:flex; flex-wrap:wrap; gap:10px; margin-top: 8px;}
     .btn{
-      display:inline-flex; align-items:center; gap:8px;
+      display:inline-flex; align-items:center; gap:9px;
       padding: 10px 12px;
       border-radius: 12px;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255,255,255,.12);
       background: rgba(255,255,255,.06);
       color: var(--text);
-      font-weight: 650;
-      font-size: 14px;
-      text-decoration:none;
+      font-size: 13px;
+      transition: transform .06s ease, background .2s ease, border-color .2s ease;
     }
-    .btn:hover{ background: rgba(255,255,255,.10); text-decoration:none; }
+    .btn:hover{background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18);}
+    .btn:active{transform: translateY(1px);}
+
     .btn.primary{
-      border-color: rgba(124,58,237,.35);
-      background: linear-gradient(135deg, rgba(124,58,237,.65), rgba(56,189,248,.35));
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(124,92,255,.65));
+      border-color: rgba(124,92,255,.55);
     }
+    .btn.primary:hover{background: linear-gradient(135deg, rgba(124,92,255,1), rgba(124,92,255,.72));}
 
     .grid{
       display:grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 16px;
-      margin-top: 18px;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 14px;
+      margin-top: 16px;
     }
-    @media (max-width: 900px){
-      .grid{ grid-template-columns: 1fr; }
-      h1{ font-size: 30px; }
-    }
-
     .panel{
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.05);
       border-radius: var(--radius);
-      padding: 18px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      padding: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
     }
-    .panel h2{
-      margin: 0 0 8px;
-      font-size: 16px;
-      letter-spacing: -0.2px;
-    }
-    .panel p{ margin: 0; color: var(--muted); font-size: 14px; }
-
-    .section{
-      margin-top: 26px;
-    }
-    .sectionhead{
-      display:flex; align-items:flex-end; justify-content:space-between;
-      gap:10px; flex-wrap:wrap;
-      margin: 20px 2px 12px;
-    }
-    .sectionhead h2{
-      margin:0;
-      font-size: 18px;
-      letter-spacing:-0.3px;
-    }
-    .sectionhead span{
-      color: var(--muted2);
+    .panel h3{
+      margin: 0 0 6px;
       font-size: 13px;
+      color: rgba(234,240,255,.92);
+    }
+    .panel p{
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    section{margin-top: 26px;}
+    .section-title{
+      display:flex; justify-content:space-between; align-items:flex-end;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: 14px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(234,240,255,.82);
+    }
+    .section-title .hint{
+      margin:0;
+      font-size: 12px;
+      color: var(--muted2);
     }
 
     .cards{
       display:grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
     .card{
-      grid-column: span 6;
-      border: 1px solid var(--line);
-      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
       border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
       padding: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      display:flex; flex-direction:column; gap: 10px;
+      min-height: 190px;
     }
-    @media (max-width: 900px){
-      .card{ grid-column: span 12; }
-    }
-    .cardtop{
-      display:flex; justify-content:space-between; gap:10px; align-items:flex-start;
-      margin-bottom: 8px;
+    .card .top{
+      display:flex; align-items:flex-start; justify-content:space-between; gap: 10px;
     }
     .card h3{
       margin:0;
-      font-size: 16px;
-      letter-spacing: -0.2px;
+      font-size: 14px;
+      line-height: 1.25;
     }
-    .pill{
-      font-size: 12px;
-      color: rgba(255,255,255,.85);
-      background: rgba(255,255,255,.06);
-      border: 1px solid var(--line);
-      padding: 5px 10px;
+    .badge{
+      font-size: 11px;
+      color: rgba(234,240,255,.82);
+      padding: 6px 9px;
       border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
       white-space: nowrap;
     }
-    .card p{ margin: 8px 0 0; color: var(--muted); font-size: 14px; }
-    .meta{
-      display:flex; flex-wrap:wrap; gap:8px;
-      margin-top: 10px;
-    }
-    .tag{
-      font-size: 12px;
-      color: rgba(255,255,255,.78);
-      background: rgba(255,255,255,.05);
-      border: 1px solid var(--line);
-      padding: 5px 8px;
-      border-radius: 10px;
-    }
-    .cardactions{
-      display:flex; gap:10px; flex-wrap:wrap;
-      margin-top: 12px;
-    }
-    .link{
+    .desc{
+      margin:0;
       font-size: 13px;
-      color: rgba(255,255,255,.90);
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.06);
+      color: var(--muted);
+    }
+    .tags{display:flex; flex-wrap:wrap; gap:8px;}
+    .tag{
+      font-size: 11px;
+      color: rgba(234,240,255,.78);
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .card .actions{margin-top:auto; display:flex; gap:10px; flex-wrap:wrap;}
+    .card .actions a{
+      font-size: 12px;
+      color: rgba(234,240,255,.9);
       padding: 8px 10px;
       border-radius: 12px;
-      text-decoration:none;
-      display:inline-flex; align-items:center; gap:8px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
     }
-    .link:hover{ background: rgba(255,255,255,.10); text-decoration:none; }
+    .card .actions a:hover{background: rgba(255,255,255,.09);}
 
-    .footer{
-      margin-top: 26px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      color: var(--muted2);
-      font-size: 13px;
-      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    .skills{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
-    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .skillbox{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      padding: 16px;
+    }
+    .skillbox h3{margin:0 0 10px; font-size: 13px; color: rgba(234,240,255,.9);}
+    .skillbox ul{margin:0; padding-left: 16px; color: var(--muted); font-size: 13px;}
+    .skillbox li{margin: 6px 0;}
+
+    .contact{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      padding: 16px;
+      display:flex; justify-content:space-between; gap: 12px; align-items:flex-start;
+    }
+    .contact .left{color: var(--muted); font-size: 13px;}
+    .contact .left a{color: rgba(234,240,255,.92); text-decoration: underline; text-underline-offset: 3px;}
+    .footer{margin-top: 18px; color: var(--muted2); font-size: 12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap: 10px;}
+
+    @media (max-width: 860px){
+      .grid{grid-template-columns: 1fr;}
+      .cards{grid-template-columns: 1fr;}
+      .skills{grid-template-columns: 1fr;}
+      .hero{padding: 22px;}
+      .navlinks{gap: 6px;}
+    }
   </style>
 </head>
 
@@ -231,13 +272,12 @@
 
     <div class="nav">
       <div class="brand">
-        <div class="dot"></div>
+        <div class="avatar">TM</div>
         <div>
-          <strong>Tinevimbo Mukodza</strong><br />
-          <span style="color:var(--muted); font-size:13px;">Business & Data Systems Analyst</span>
+          <div class="name">Tinevimbo Mukodza</div>
+          <div class="role">Business & Data Systems Analyst · Finance × Technology × Analytics</div>
         </div>
       </div>
-
       <div class="navlinks">
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
@@ -245,168 +285,193 @@
       </div>
     </div>
 
-    <section class="hero">
+    <header class="hero">
       <h1>I build analytics, dashboards, and data systems that turn messy operations into clear decisions.</h1>
-      <div class="titleline">Finance × Technology × Analytics • MSIS @ Pace University (BI/Analytics)</div>
       <p class="subtitle">
-        I focus on KPI engineering, SQL analytics, Power BI modeling, and human-centered AI — built for real stakeholders, not just demos.
+        MS Information Systems (BI/Analytics). Focused on KPI design, SQL analytics, Power BI modeling, and human-centered AI — built for real stakeholders, not just demos.
       </p>
 
-      <div class="chips">
-        <div class="chip">Power BI • DAX • KPI Design</div>
-        <div class="chip">SQL • Warehousing • Analytics</div>
-        <div class="chip">Python • Automation • Data Apps</div>
-        <div class="chip">FinOps • Cloud Cost Optimization</div>
+      <div class="btns">
+        <a class="btn primary" target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/tinevimbo/">LinkedIn</a>
+        <a class="btn" target="_blank" rel="noreferrer" href="https://github.com/tine-mukodza">GitHub</a>
+        <a class="btn" target="_blank" rel="noreferrer" href="./resume.pdf">Resume (PDF)</a>
+        <a class="btn" href="#projects">View Projects</a>
       </div>
 
-      <div class="cta">
-        <a class="btn primary" href="https://www.linkedin.com/in/tinevimbo/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a class="btn" href="https://github.com/tine-mukodza" target="_blank" rel="noreferrer">GitHub</a>
-        <a class="btn" href="#projects">View Projects</a>
+      <div class="chips">
+        <span class="chip">Power BI · DAX · KPI Engineering</span>
+        <span class="chip">SQL · Warehousing · Analytics</span>
+        <span class="chip">Python · Automation · Data Apps</span>
+        <span class="chip">FinOps · Cloud Cost Optimization</span>
       </div>
 
       <div class="grid">
         <div class="panel">
-          <h2>What I’m looking for</h2>
-          <p>
-            Internships / entry-level roles in <strong>BI, Data Analytics, Systems Analysis, FinOps Analytics</strong> — where I can ship reporting, dashboards, and decision tools.
-          </p>
+          <h3>What I’m looking for</h3>
+          <p>Internships / entry roles in BI, Data Analytics, Systems Analysis, FinOps Analytics — where I can ship reporting, dashboards, and decision tools.</p>
         </div>
         <div class="panel">
-          <h2>Quick note</h2>
-          <p>
-            This site is powered by <span class="mono">GitHub Pages</span>. Each project links to a repo with docs, screenshots, and code.
-          </p>
+          <h3>Quick note</h3>
+          <p>This site is powered by GitHub Pages. Each project links to a repo with docs, screenshots, and code.</p>
         </div>
       </div>
-    </section>
+    </header>
 
-    <section class="section" id="projects">
-      <div class="sectionhead">
+    <section id="projects">
+      <div class="section-title">
         <h2>Selected Projects</h2>
-        <span>Recruiter-friendly summaries with real outcomes.</span>
+        <p class="hint">Recruiter-friendly summaries with real outcomes.</p>
       </div>
 
       <div class="cards">
-        <!-- Project 1 -->
+
+        <!-- 1) FinOps -->
         <article class="card">
-          <div class="cardtop">
+          <div class="top">
             <h3>AWS FinOps Cloud Cost Optimization Dashboard</h3>
-            <span class="pill">Power BI • FinOps</span>
+            <span class="badge">Power BI · FinOps</span>
           </div>
-          <p>
-            Built a FinOps cost intelligence dashboard to track cloud spend drivers, tagging health, allocation logic, and optimization insights.
+          <p class="desc">
+            Built a cost intelligence dashboard to track AWS spend drivers, tag health, allocation logic, and optimization insights using KPI engineering and curated measures.
           </p>
-          <div class="meta">
+          <div class="tags">
             <span class="tag">Power BI</span>
             <span class="tag">DAX Measures</span>
             <span class="tag">KPI Engineering</span>
             <span class="tag">Cloud Cost Analytics</span>
           </div>
-          <div class="cardactions">
-            <a class="link" href="https://github.com/tine-mukodza/aws-cloud-cost-optimization-finops-dashboard" target="_blank" rel="noreferrer">View Repo</a>
+          <div class="actions">
+            <a target="_blank" rel="noreferrer" href="PASTE_FINOPS_REPO_LINK_HERE">View Repo</a>
           </div>
         </article>
 
-        <!-- Project 2 -->
+        <!-- 2) SQL -->
         <article class="card">
-          <div class="cardtop">
+          <div class="top">
             <h3>E-Commerce Revenue Intelligence (SQL Analytics)</h3>
-            <span class="pill">SQL • Analytics</span>
+            <span class="badge">SQL · Analytics</span>
           </div>
-          <p>
+          <p class="desc">
             Designed a relational dataset + analytics queries to explain revenue, margins, customer behavior, and product performance — built like a real BI case.
           </p>
-          <div class="meta">
+          <div class="tags">
             <span class="tag">SQL</span>
             <span class="tag">MySQL</span>
             <span class="tag">KPI Modeling</span>
             <span class="tag">ERD Design</span>
           </div>
-          <div class="cardactions">
-            <!-- Replace this with your exact repo URL if different -->
-            <a class="link" href="https://github.com/tine-mukodza" target="_blank" rel="noreferrer">View Repo</a>
+          <div class="actions">
+            <a target="_blank" rel="noreferrer" href="PASTE_SQL_REPO_LINK_HERE">View Repo</a>
           </div>
         </article>
 
-        <!-- Project 3 -->
+        <!-- 3) AI Interview -->
         <article class="card">
-          <div class="cardtop">
+          <div class="top">
             <h3>Human-Centered AI Interview Prototype</h3>
-            <span class="pill">HCI • Streamlit</span>
+            <span class="badge">HCI · Streamlit</span>
           </div>
-          <p>
-            Built an AI interview prototype that generates resume-aligned questions and measures perceived fairness, trust, relevance, and comfort — designed for HCI-quality presentation.
+          <p class="desc">
+            Built an AI interview prototype that generates resume-aligned questions and measures perceived fairness, relevance, and comfort — designed for HCI-quality presentation.
           </p>
-          <div class="meta">
+          <div class="tags">
             <span class="tag">Streamlit</span>
             <span class="tag">Python</span>
             <span class="tag">Fairness</span>
             <span class="tag">UX Research</span>
           </div>
-          <div class="cardactions">
-            <!-- Replace with your actual AI Interview repo/demo link -->
-            <a class="link" href="https://github.com/tine-mukodza" target="_blank" rel="noreferrer">View Repo</a>
+          <div class="actions">
+            <a target="_blank" rel="noreferrer" href="PASTE_AI_INTERVIEW_REPO_LINK_HERE">View Repo</a>
+            <a target="_blank" rel="noreferrer" href="PASTE_AI_INTERVIEW_DEMO_LINK_HERE">Live Demo</a>
           </div>
         </article>
 
-        <!-- Optional 4th card (keeps layout balanced) -->
+        <!-- 4) More projects -->
         <article class="card">
-          <div class="cardtop">
+          <div class="top">
             <h3>More projects & documentation</h3>
-            <span class="pill">GitHub</span>
+            <span class="badge">GitHub</span>
           </div>
-          <p>
+          <p class="desc">
             For additional repos (ERDs, DFDs, dashboards, prototypes, scripts), see my GitHub profile.
           </p>
-          <div class="cardactions">
-            <a class="link" href="https://github.com/tine-mukodza?tab=repositories" target="_blank" rel="noreferrer">All Repositories</a>
+          <div class="tags">
+            <span class="tag">ERD / DFD</span>
+            <span class="tag">Dashboards</span>
+            <span class="tag">Analytics</span>
+            <span class="tag">Systems</span>
+          </div>
+          <div class="actions">
+            <a target="_blank" rel="noreferrer" href="https://github.com/tine-mukodza">All Repositories</a>
           </div>
         </article>
+
       </div>
     </section>
 
-    <section class="section" id="skills">
-      <div class="sectionhead">
+    <section id="skills">
+      <div class="section-title">
         <h2>Skills</h2>
-        <span>Tools I use to ship real work.</span>
+        <p class="hint">Tools I use to ship real work.</p>
       </div>
 
-      <div class="cards">
-        <div class="card" style="grid-column: span 12;">
-          <div class="meta" style="margin-top:0;">
-            <span class="tag"><strong>Analytics & BI:</strong> Power BI, DAX, KPI Design, Reporting, Dashboarding</span>
-            <span class="tag"><strong>Data & Databases:</strong> SQL, MySQL, PostgreSQL, ERDs, DFDs</span>
-            <span class="tag"><strong>Programming:</strong> Python (Pandas, NumPy), Automation, Data Apps</span>
-            <span class="tag"><strong>Systems:</strong> Requirements, User Stories, Agile/Scrum, Documentation</span>
-            <span class="tag"><strong>Domain:</strong> Finance, FinOps, Cost Optimization, Decision Support</span>
-          </div>
+      <div class="skills">
+        <div class="skillbox">
+          <h3>Analytics & BI</h3>
+          <ul>
+            <li>Power BI, KPI Design, Reporting, Dashboarding</li>
+            <li>Basic A/B testing concepts, metric definition & decision support</li>
+          </ul>
+        </div>
+
+        <div class="skillbox">
+          <h3>Data & Databases</h3>
+          <ul>
+            <li>SQL, MySQL, PostgreSQL</li>
+            <li>ERDs, DFDs, schema design, query optimization basics</li>
+          </ul>
+        </div>
+
+        <div class="skillbox">
+          <h3>Programming</h3>
+          <ul>
+            <li>Python (Pandas, NumPy)</li>
+            <li>Automation, data cleaning, lightweight apps</li>
+          </ul>
+        </div>
+
+        <div class="skillbox">
+          <h3>Systems & Process</h3>
+          <ul>
+            <li>Requirements, user stories, Agile/Scrum</li>
+            <li>Documentation and stakeholder communication</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section" id="contact">
-      <div class="sectionhead">
+    <section id="contact">
+      <div class="section-title">
         <h2>Contact</h2>
-        <span>Open to internships and entry-level roles.</span>
+        <p class="hint">Open to internships and entry roles.</p>
       </div>
 
-      <div class="cards">
-        <div class="card" style="grid-column: span 12;">
-          <p style="margin:0;">
-            <strong>Email:</strong> tinevimbo@pace.edu <br />
-            <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/tinevimbo/" target="_blank" rel="noreferrer">linkedin.com/in/tinevimbo</a><br />
-            <strong>GitHub:</strong> <a href="https://github.com/tine-mukodza" target="_blank" rel="noreferrer">github.com/tine-mukodza</a>
-          </p>
+      <div class="contact">
+        <div class="left">
+          <div><strong>Email:</strong> <a href="mailto:tinevimbo@pace.edu">tinevimbo@pace.edu</a></div>
+          <div><strong>LinkedIn:</strong> <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/tinevimbo/">linkedin.com/in/tinevimbo</a></div>
+          <div><strong>GitHub:</strong> <a target="_blank" rel="noreferrer" href="https://github.com/tine-mukodza">github.com/tine-mukodza</a></div>
+        </div>
+        <div class="right" style="color: var(--muted2); font-size: 12px; max-width: 44ch;">
+          Tip: Keep each project repo’s README strong (screenshots + problem → approach → results). This page just makes it easy to browse them.
         </div>
       </div>
+
+      <div class="footer">
+        <span>© <span id="y"></span> Tinevimbo Mukodza</span>
+        <span>Built on GitHub Pages</span>
+      </div>
     </section>
-
-    <div class="footer">
-      <div>© <span id="y"></span> Tinevimbo Mukodza</div>
-      <div class="mono">Built on GitHub Pages</div>
-    </div>
-
   </div>
 
   <script>
