@@ -2,79 +2,117 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Tinevimbo Mukodza — Portfolio</title>
-  <meta name="description" content="Business & Data Systems Analyst | Finance × Technology × Analytics | BI, SQL, Python, Power BI" />
+  <meta name="description" content="Business & Data Systems Analyst | Finance × Technology × Analytics. Projects in BI, SQL analytics, and human-centered AI." />
 
   <style>
     :root{
-      --bg:#070A12;
-      --panel: rgba(255,255,255,.06);
-      --panel2: rgba(255,255,255,.08);
-      --stroke: rgba(255,255,255,.12);
+      --bg0:#070A12;
+      --bg1:#0B1020;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.10);
       --text:#EAF0FF;
       --muted: rgba(234,240,255,.72);
-      --muted2: rgba(234,240,255,.56);
-      --accent:#7C5CFF;
-      --accent2:#20D3C2;
-      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --muted2: rgba(234,240,255,.55);
+      --shadow: 0 16px 50px rgba(0,0,0,.40);
       --radius: 18px;
-      --radius2: 22px;
-      --max: 1080px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
     }
 
-    *{box-sizing:border-box}
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
     body{
       margin:0;
-      font-family: var(--sans);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
       background:
-        radial-gradient(1200px 800px at 20% 10%, rgba(124,92,255,.25), transparent 55%),
-        radial-gradient(900px 600px at 80% 20%, rgba(32,211,194,.18), transparent 50%),
-        radial-gradient(800px 600px at 50% 110%, rgba(124,92,255,.18), transparent 55%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.45;
+        radial-gradient(1100px 700px at 15% 10%, rgba(120, 80, 255, .28), transparent 55%),
+        radial-gradient(900px 650px at 90% 18%, rgba(0, 210, 255, .18), transparent 55%),
+        radial-gradient(900px 650px at 70% 95%, rgba(35, 255, 160, .10), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
     }
 
-    a{color:inherit; text-decoration:none}
-    .wrap{max-width: var(--max); margin:0 auto; padding: 28px 18px 70px;}
-    .nav{
-      position: sticky; top: 12px; z-index: 20;
-      display:flex; align-items:center; justify-content:space-between;
+    a{ color:inherit; text-decoration:none; }
+    a:hover{ opacity:.95; }
+
+    .wrap{
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 26px 18px 70px;
+    }
+
+    /* Top nav */
+    .topbar{
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
       padding: 12px 14px;
-      background: rgba(10,12,20,.62);
-      border: 1px solid rgba(255,255,255,.10);
-      backdrop-filter: blur(12px);
       border-radius: 999px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      background: rgba(10, 14, 28, .55);
+      border: 1px solid rgba(255,255,255,.09);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
     }
 
-    .brand{display:flex; align-items:center; gap:10px;}
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 240px;
+    }
     .avatar{
-      width: 34px; height: 34px; border-radius: 12px;
-      background:
-        radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,.35), transparent 60%),
-        linear-gradient(135deg, rgba(124,92,255,1), rgba(32,211,194,1));
-      display:grid; place-items:center;
-      font-weight: 800;
-      letter-spacing: .5px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.35);
-      border: 1px solid rgba(255,255,255,.22);
+      width:34px;height:34px;border-radius: 10px;
+      display:grid;place-items:center;
+      background: linear-gradient(135deg, rgba(120,80,255,.35), rgba(0,210,255,.22));
+      border:1px solid rgba(255,255,255,.10);
+      font-weight:700;
+      letter-spacing:.5px;
+      user-select:none;
     }
-    .brand .name{font-weight: 700; font-size: 14px;}
-    .brand .role{font-size: 12px; color: var(--muted2);}
-    .navlinks{display:flex; gap:16px; align-items:center; font-size: 13px; color: var(--muted);}
-    .navlinks a{padding: 8px 10px; border-radius: 999px;}
-    .navlinks a:hover{background: rgba(255,255,255,.06); color: var(--text);}
+    .brand h1{
+      margin:0;
+      font-size: 14px;
+      line-height: 1.05;
+      font-weight: 700;
+    }
+    .brand p{
+      margin:0;
+      font-size: 11px;
+      color: var(--muted2);
+    }
 
+    .navlinks{
+      display:flex;
+      align-items:center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+    .navlinks a{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .navlinks a:hover{
+      border-color: rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+    }
+
+    /* Hero */
     .hero{
-      margin-top: 22px;
-      padding: 34px;
-      border-radius: var(--radius2);
+      margin-top: 18px;
+      padding: 26px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
       border: 1px solid rgba(255,255,255,.10);
-      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
       box-shadow: var(--shadow);
       position: relative;
       overflow:hidden;
@@ -83,186 +121,245 @@
       content:"";
       position:absolute; inset:-2px;
       background:
-        radial-gradient(450px 220px at 20% 15%, rgba(124,92,255,.28), transparent 60%),
-        radial-gradient(520px 260px at 75% 5%, rgba(32,211,194,.18), transparent 55%);
+        radial-gradient(700px 240px at 20% 10%, rgba(120,80,255,.20), transparent 60%),
+        radial-gradient(700px 240px at 85% 25%, rgba(0,210,255,.14), transparent 60%);
       pointer-events:none;
-      filter: blur(0px);
-      opacity: .9;
     }
-    .hero > *{position: relative;}
-    h1{
-      margin:0 0 12px;
-      font-size: clamp(28px, 4vw, 44px);
+
+    .hero-inner{
+      position:relative;
+      display:grid;
+      grid-template-columns: 1.35fr .9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .kicker{
+      font-size: 12px;
+      color: var(--muted2);
+      margin: 0 0 10px;
+    }
+    .headline{
+      margin:0 0 10px;
+      font-size: clamp(24px, 4.2vw, 40px);
       line-height: 1.08;
       letter-spacing: -0.02em;
+      font-weight: 800;
     }
-    .subtitle{
-      margin: 0 0 18px;
+    .subline{
+      margin: 0 0 16px;
       color: var(--muted);
-      max-width: 70ch;
       font-size: 14px;
+      line-height: 1.55;
+      max-width: 62ch;
     }
 
-    .chips{display:flex; flex-wrap:wrap; gap:8px; margin: 10px 0 18px;}
-    .chip{
-      font-size: 12px; color: rgba(234,240,255,.82);
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.05);
+    .btnrow{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
     }
-
-    .btns{display:flex; flex-wrap:wrap; gap:10px; margin-top: 8px;}
     .btn{
-      display:inline-flex; align-items:center; gap:9px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
       padding: 10px 12px;
       border-radius: 12px;
-      border: 1px solid rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.10);
       background: rgba(255,255,255,.06);
       color: var(--text);
+      font-weight: 700;
       font-size: 13px;
-      transition: transform .06s ease, background .2s ease, border-color .2s ease;
+      box-shadow: 0 8px 22px rgba(0,0,0,.20);
+      transition: transform .12s ease, background .12s ease;
+      user-select:none;
     }
-    .btn:hover{background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18);}
-    .btn:active{transform: translateY(1px);}
-
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.08); }
     .btn.primary{
-      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(124,92,255,.65));
-      border-color: rgba(124,92,255,.55);
+      background: linear-gradient(135deg, rgba(120,80,255,.55), rgba(0,210,255,.30));
+      border-color: rgba(255,255,255,.16);
     }
-    .btn.primary:hover{background: linear-gradient(135deg, rgba(124,92,255,1), rgba(124,92,255,.72));}
 
-    .grid{
-      display:grid;
-      grid-template-columns: 1.35fr .65fr;
-      gap: 14px;
-      margin-top: 16px;
+    .chips{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
     }
-    .panel{
-      border-radius: var(--radius);
-      border: 1px solid rgba(255,255,255,.10);
+    .chip{
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: rgba(234,240,255,.82);
       background: rgba(255,255,255,.05);
-      padding: 14px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.10);
+      white-space: nowrap;
     }
-    .panel h3{
+
+    .hero-cards{
+      display:grid;
+      gap: 10px;
+    }
+    .mini{
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .mini h3{
       margin: 0 0 6px;
       font-size: 13px;
-      color: rgba(234,240,255,.92);
+      font-weight: 800;
     }
-    .panel p{
-      margin: 0;
-      font-size: 13px;
+    .mini p{
+      margin:0;
+      font-size: 12px;
       color: var(--muted);
+      line-height: 1.5;
     }
 
-    section{margin-top: 26px;}
-    .section-title{
-      display:flex; justify-content:space-between; align-items:flex-end;
-      gap: 12px;
+    /* Sections */
+    .section{
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 14px 38px rgba(0,0,0,.22);
+    }
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap: 14px;
       margin-bottom: 12px;
     }
-    .section-title h2{
+    .section h2{
       margin:0;
       font-size: 14px;
-      letter-spacing: .08em;
+      font-weight: 900;
+      letter-spacing: .02em;
       text-transform: uppercase;
-      color: rgba(234,240,255,.82);
+      color: rgba(234,240,255,.92);
     }
-    .section-title .hint{
+    .section .hint{
       margin:0;
       font-size: 12px;
       color: var(--muted2);
     }
 
-    .cards{
+    /* Projects grid */
+    .grid{
       display:grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
     }
+
     .card{
-      border-radius: var(--radius);
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.05);
+      grid-column: span 6;
       padding: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.25);
-      display:flex; flex-direction:column; gap: 10px;
-      min-height: 190px;
-    }
-    .card .top{
-      display:flex; align-items:flex-start; justify-content:space-between; gap: 10px;
-    }
-    .card h3{
-      margin:0;
-      font-size: 14px;
-      line-height: 1.25;
-    }
-    .badge{
-      font-size: 11px;
-      color: rgba(234,240,255,.82);
-      padding: 6px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
       background: rgba(255,255,255,.05);
-      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 12px 30px rgba(0,0,0,.22);
+      display:flex;
+      flex-direction: column;
+      min-height: 210px;
+    }
+    .card.big{ grid-column: span 12; }
+    .card h3{
+      margin:0 0 6px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing:-0.01em;
+    }
+    .meta{
+      margin: 0 0 10px;
+      color: var(--muted2);
+      font-size: 12px;
     }
     .desc{
-      margin:0;
-      font-size: 13px;
+      margin: 0 0 12px;
       color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
     }
-    .tags{display:flex; flex-wrap:wrap; gap:8px;}
+    .tags{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top:auto;
+      margin-bottom: 10px;
+    }
     .tag{
+      padding: 6px 9px;
+      border-radius: 999px;
       font-size: 11px;
       color: rgba(234,240,255,.78);
-      padding: 6px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.04);
-    }
-    .card .actions{margin-top:auto; display:flex; gap:10px; flex-wrap:wrap;}
-    .card .actions a{
-      font-size: 12px;
-      color: rgba(234,240,255,.9);
-      padding: 8px 10px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,.10);
       background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
     }
-    .card .actions a:hover{background: rgba(255,255,255,.09);}
+    .card .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap: wrap;
+    }
+    .card .actions a{
+      flex: 0 0 auto;
+    }
 
+    /* Skills */
     .skills{
       display:grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 10px;
     }
-    .skillbox{
-      border-radius: var(--radius);
-      border: 1px solid rgba(255,255,255,.10);
+    .skillrow{
+      display:grid;
+      grid-template-columns: 180px 1fr;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
       background: rgba(255,255,255,.05);
-      padding: 16px;
+      border: 1px solid rgba(255,255,255,.10);
     }
-    .skillbox h3{margin:0 0 10px; font-size: 13px; color: rgba(234,240,255,.9);}
-    .skillbox ul{margin:0; padding-left: 16px; color: var(--muted); font-size: 13px;}
-    .skillbox li{margin: 6px 0;}
+    .skillrow b{
+      font-size: 12px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: rgba(234,240,255,.88);
+    }
+    .skillrow span{
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
 
+    /* Contact */
     .contact{
-      border-radius: var(--radius2);
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.05);
-      padding: 16px;
-      display:flex; justify-content:space-between; gap: 12px; align-items:flex-start;
+      display:grid;
+      gap: 10px;
     }
-    .contact .left{color: var(--muted); font-size: 13px;}
-    .contact .left a{color: rgba(234,240,255,.92); text-decoration: underline; text-underline-offset: 3px;}
-    .footer{margin-top: 18px; color: var(--muted2); font-size: 12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap: 10px;}
+    .contact .row{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
+    .footer{
+      margin-top: 16px;
+      text-align:center;
+      color: rgba(234,240,255,.45);
+      font-size: 12px;
+    }
+
+    /* Responsive */
     @media (max-width: 860px){
-      .grid{grid-template-columns: 1fr;}
-      .cards{grid-template-columns: 1fr;}
-      .skills{grid-template-columns: 1fr;}
-      .hero{padding: 22px;}
-      .navlinks{gap: 6px;}
+      .hero-inner{ grid-template-columns: 1fr; }
+      .brand{ min-width: auto; }
+      .card{ grid-column: span 12; }
+      .skillrow{ grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -270,14 +367,15 @@
 <body>
   <div class="wrap">
 
-    <div class="nav">
+    <div class="topbar">
       <div class="brand">
-        <div class="avatar">TM</div>
+        <div class="avatar" title="TM">TM</div>
         <div>
-          <div class="name">Tinevimbo Mukodza</div>
-          <div class="role">Business & Data Systems Analyst · Finance × Technology × Analytics</div>
+          <h1>Tinevimbo Mukodza</h1>
+          <p>Business & Data Systems Analyst • Finance × Technology × Analytics</p>
         </div>
       </div>
+
       <div class="navlinks">
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
@@ -285,197 +383,174 @@
       </div>
     </div>
 
-    <header class="hero">
-      <h1>I build analytics, dashboards, and data systems that turn messy operations into clear decisions.</h1>
-      <p class="subtitle">
-        MS Information Systems (BI/Analytics). Focused on KPI design, SQL analytics, Power BI modeling, and human-centered AI — built for real stakeholders, not just demos.
-      </p>
+    <section class="hero" aria-label="Hero">
+      <div class="hero-inner">
+        <div>
+          <p class="kicker">MS Information Systems (BI/Analytics) • Pace University</p>
+          <h2 class="headline">I build analytics, dashboards, and data systems that turn messy operations into clear decisions.</h2>
+          <p class="subline">
+            I focus on KPI design, SQL analytics, Power BI modeling, and human-centered AI —
+            built for real stakeholders, not just demos.
+          </p>
 
-      <div class="btns">
-        <a class="btn primary" target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/tinevimbo/">LinkedIn</a>
-        <a class="btn" target="_blank" rel="noreferrer" href="https://github.com/tine-mukodza">GitHub</a>
-        <a class="btn" target="_blank" rel="noreferrer" href="./resume.pdf">Resume (PDF)</a>
-        <a class="btn" href="#projects">View Projects</a>
-      </div>
+          <div class="btnrow">
+            <a class="btn primary" href="https://www.linkedin.com/in/tinevimbo/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/tine-mukodza" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+            <a class="btn" href="#projects">View Projects ↓</a>
+          </div>
 
-      <div class="chips">
-        <span class="chip">Power BI · DAX · KPI Engineering</span>
-        <span class="chip">SQL · Warehousing · Analytics</span>
-        <span class="chip">Python · Automation · Data Apps</span>
-        <span class="chip">FinOps · Cloud Cost Optimization</span>
-      </div>
-
-      <div class="grid">
-        <div class="panel">
-          <h3>What I’m looking for</h3>
-          <p>Internships / entry roles in BI, Data Analytics, Systems Analysis, FinOps Analytics — where I can ship reporting, dashboards, and decision tools.</p>
+          <div class="chips" aria-label="Highlights">
+            <span class="chip">Power BI • DAX • KPI Engineering</span>
+            <span class="chip">SQL • Warehousing • Analytics</span>
+            <span class="chip">Python • Automation • Data Apps</span>
+            <span class="chip">FinOps • Cloud Cost Optimization</span>
+          </div>
         </div>
-        <div class="panel">
-          <h3>Quick note</h3>
-          <p>This site is powered by GitHub Pages. Each project links to a repo with docs, screenshots, and code.</p>
+
+        <div class="hero-cards">
+          <div class="mini">
+            <h3>What I’m looking for</h3>
+            <p>Internships / entry-level roles in BI, Data Analytics, Systems Analysis, FinOps Analytics — where I can ship reporting, dashboards, and decision tools.</p>
+          </div>
+          <div class="mini">
+            <h3>Quick note</h3>
+            <p>This site is powered by GitHub Pages. Each project links to a repo with docs, screenshots, and code.</p>
+          </div>
         </div>
       </div>
-    </header>
+    </section>
 
-    <section id="projects">
-      <div class="section-title">
+    <!-- Projects -->
+    <section id="projects" class="section" aria-label="Selected Projects">
+      <div class="section-head">
         <h2>Selected Projects</h2>
         <p class="hint">Recruiter-friendly summaries with real outcomes.</p>
       </div>
 
-      <div class="cards">
-
-        <!-- 1) FinOps -->
+      <div class="grid">
+        <!-- FinOps -->
         <article class="card">
-          <div class="top">
-            <h3>AWS FinOps Cloud Cost Optimization Dashboard</h3>
-            <span class="badge">Power BI · FinOps</span>
-          </div>
+          <h3>AWS FinOps Cloud Cost Optimization Dashboard</h3>
+          <p class="meta">Power BI • FinOps • KPIs</p>
           <p class="desc">
-            Built a cost intelligence dashboard to track AWS spend drivers, tag health, allocation logic, and optimization insights using KPI engineering and curated measures.
+            Built a cost intelligence dashboard to track AWS spend drivers, tagging health, allocation logic,
+            and optimization insights using KPI engineering and curated measures.
           </p>
           <div class="tags">
-            <span class="tag">Power BI</span>
-            <span class="tag">DAX Measures</span>
-            <span class="tag">KPI Engineering</span>
-            <span class="tag">Cloud Cost Analytics</span>
+            <span class="tag">Power BI</span><span class="tag">DAX Measures</span><span class="tag">KPI Engineering</span><span class="tag">Cloud Cost Analytics</span>
           </div>
           <div class="actions">
-            <a target="_blank" rel="noreferrer" href="PASTE_FINOPS_REPO_LINK_HERE">View Repo</a>
+            <a class="btn" href="https://github.com/tine-mukodza/aws-cloud-cost-optimization-finops-dashboard" target="_blank" rel="noopener">View Repo →</a>
           </div>
         </article>
 
-        <!-- 2) SQL -->
+        <!-- E-commerce SQL -->
         <article class="card">
-          <div class="top">
-            <h3>E-Commerce Revenue Intelligence (SQL Analytics)</h3>
-            <span class="badge">SQL · Analytics</span>
-          </div>
+          <h3>E-Commerce Revenue Intelligence (SQL Analytics)</h3>
+          <p class="meta">SQL • MySQL • KPI Modeling</p>
           <p class="desc">
-            Designed a relational dataset + analytics queries to explain revenue, margins, customer behavior, and product performance — built like a real BI case.
+            Designed a relational dataset + analytics queries to explain revenue, margins, customer behavior,
+            and product performance — built like a real BI case.
           </p>
           <div class="tags">
-            <span class="tag">SQL</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">KPI Modeling</span>
-            <span class="tag">ERD Design</span>
+            <span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">KPI Modeling</span><span class="tag">ERD Design</span>
           </div>
           <div class="actions">
-            <a target="_blank" rel="noreferrer" href="PASTE_SQL_REPO_LINK_HERE">View Repo</a>
+            <a class="btn" href="https://github.com/tine-mukodza/ecommerce-revenue-kpi-analytics-sql" target="_blank" rel="noopener">View Repo →</a>
           </div>
         </article>
 
-        <!-- 3) AI Interview -->
+        <!-- HCI AI interview -->
         <article class="card">
-          <div class="top">
-            <h3>Human-Centered AI Interview Prototype</h3>
-            <span class="badge">HCI · Streamlit</span>
-          </div>
+          <h3>Human-Centered AI Interview Prototype</h3>
+          <p class="meta">HCI • Streamlit • Fairness</p>
           <p class="desc">
-            Built an AI interview prototype that generates resume-aligned questions and measures perceived fairness, relevance, and comfort — designed for HCI-quality presentation.
+            Built an AI interview prototype that generates resume-aligned questions and measures perceived fairness,
+            relevance, and comfort — designed for HCI-quality presentation.
           </p>
           <div class="tags">
-            <span class="tag">Streamlit</span>
-            <span class="tag">Python</span>
-            <span class="tag">Fairness</span>
-            <span class="tag">UX Research</span>
+            <span class="tag">Streamlit</span><span class="tag">Python</span><span class="tag">Fairness</span><span class="tag">UX Research</span>
           </div>
           <div class="actions">
-            <a target="_blank" rel="noreferrer" href="PASTE_AI_INTERVIEW_REPO_LINK_HERE">View Repo</a>
-            <a target="_blank" rel="noreferrer" href="PASTE_AI_INTERVIEW_DEMO_LINK_HERE">Live Demo</a>
+            <a class="btn" href="https://github.com/tine-mukodza/ai-interview-transparency-hci" target="_blank" rel="noopener">View Repo →</a>
+            <a class="btn primary" href="https://ai-interview-fairness.streamlit.app/" target="_blank" rel="noopener">Live Demo →</a>
           </div>
+          <p class="meta" style="margin-top:10px;">Note: Demo may sleep sometimes due to Streamlit free hosting.</p>
         </article>
 
-        <!-- 4) More projects -->
+        <!-- More -->
         <article class="card">
-          <div class="top">
-            <h3>More projects & documentation</h3>
-            <span class="badge">GitHub</span>
-          </div>
+          <h3>More projects & documentation</h3>
+          <p class="meta">GitHub</p>
           <p class="desc">
             For additional repos (ERDs, DFDs, dashboards, prototypes, scripts), see my GitHub profile.
           </p>
           <div class="tags">
-            <span class="tag">ERD / DFD</span>
-            <span class="tag">Dashboards</span>
-            <span class="tag">Analytics</span>
-            <span class="tag">Systems</span>
+            <span class="tag">All Repositories</span><span class="tag">Docs</span><span class="tag">Screenshots</span>
           </div>
           <div class="actions">
-            <a target="_blank" rel="noreferrer" href="https://github.com/tine-mukodza">All Repositories</a>
+            <a class="btn" href="https://github.com/tine-mukodza?tab=repositories" target="_blank" rel="noopener">All Repositories →</a>
           </div>
         </article>
-
       </div>
     </section>
 
-    <section id="skills">
-      <div class="section-title">
+    <!-- Skills -->
+    <section id="skills" class="section" aria-label="Skills">
+      <div class="section-head">
         <h2>Skills</h2>
         <p class="hint">Tools I use to ship real work.</p>
       </div>
 
       <div class="skills">
-        <div class="skillbox">
-          <h3>Analytics & BI</h3>
-          <ul>
-            <li>Power BI, KPI Design, Reporting, Dashboarding</li>
-            <li>Basic A/B testing concepts, metric definition & decision support</li>
-          </ul>
+        <div class="skillrow">
+          <b>Analytics & BI</b>
+          <span>Power BI, KPI Design, Reporting, Dashboarding</span>
         </div>
-
-        <div class="skillbox">
-          <h3>Data & Databases</h3>
-          <ul>
-            <li>SQL, MySQL, PostgreSQL</li>
-            <li>ERDs, DFDs, schema design, query optimization basics</li>
-          </ul>
+        <div class="skillrow">
+          <b>Data & Databases</b>
+          <span>SQL, MySQL, PostgreSQL, ERDs, DFDs</span>
         </div>
-
-        <div class="skillbox">
-          <h3>Programming</h3>
-          <ul>
-            <li>Python (Pandas, NumPy)</li>
-            <li>Automation, data cleaning, lightweight apps</li>
-          </ul>
+        <div class="skillrow">
+          <b>Programming</b>
+          <span>Python (Pandas, NumPy), Automation, Data Apps</span>
         </div>
-
-        <div class="skillbox">
-          <h3>Systems & Process</h3>
-          <ul>
-            <li>Requirements, user stories, Agile/Scrum</li>
-            <li>Documentation and stakeholder communication</li>
-          </ul>
+        <div class="skillrow">
+          <b>Systems & Process</b>
+          <span>Requirements, User Stories, Agile/Scrum, Documentation</span>
+        </div>
+        <div class="skillrow">
+          <b>Domain</b>
+          <span>Finance, FinOps, Cost Optimization, Decision Support</span>
         </div>
       </div>
     </section>
 
-    <section id="contact">
-      <div class="section-title">
+    <!-- Contact -->
+    <section id="contact" class="section" aria-label="Contact">
+      <div class="section-head">
         <h2>Contact</h2>
-        <p class="hint">Open to internships and entry roles.</p>
+        <p class="hint">Open to internships and entry-level roles.</p>
       </div>
 
       <div class="contact">
-        <div class="left">
-          <div><strong>Email:</strong> <a href="mailto:tinevimbo@pace.edu">tinevimbo@pace.edu</a></div>
-          <div><strong>LinkedIn:</strong> <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/tinevimbo/">linkedin.com/in/tinevimbo</a></div>
-          <div><strong>GitHub:</strong> <a target="_blank" rel="noreferrer" href="https://github.com/tine-mukodza">github.com/tine-mukodza</a></div>
+        <div class="row">
+          <a class="btn" href="mailto:tinevimbo@pace.edu">Email: tinevimbo@pace.edu</a>
+          <a class="btn" href="https://www.linkedin.com/in/tinevimbo/" target="_blank" rel="noopener">LinkedIn →</a>
+          <a class="btn" href="https://github.com/tine-mukodza" target="_blank" rel="noopener">GitHub →</a>
         </div>
-        <div class="right" style="color: var(--muted2); font-size: 12px; max-width: 44ch;">
-          Tip: Keep each project repo’s README strong (screenshots + problem → approach → results). This page just makes it easy to browse them.
-        </div>
-      </div>
-
-      <div class="footer">
-        <span>© <span id="y"></span> Tinevimbo Mukodza</span>
-        <span>Built on GitHub Pages</span>
       </div>
     </section>
+
+    <div class="footer">
+      © <span id="year"></span> Tinevimbo Mukodza • Built on GitHub Pages
+    </div>
+
   </div>
 
   <script>
-    document.getElementById("y").textContent = new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
